@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WITA Airways</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Montserrat',sans-serif;background:#f4f6fb;color:#0B1F4B;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+button,input{font-family:'Montserrat',sans-serif;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}
+@keyframes slideR{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:translateX(0)}}
+.anim-r{animation:slideR .35s ease both;}
+.anim-l{animation:slideL .35s ease both;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:999;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;transition:background .4s,box-shadow .4s;}
+#navbar.solid{background:rgba(8,20,58,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,162,39,.2);box-shadow:0 4px 28px rgba(0,0,0,.2);}
+#navbar.transp{background:transparent;}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.nav-logo-txt{color:#fff;font-weight:900;font-size:19px;letter-spacing:5px;font-family:'Playfair Display',serif;}
+.nav-links{display:flex;gap:26px;}
+.nav-lnk{color:rgba(255,255,255,.65);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;transition:all .2s;}
+.nav-lnk:hover{color:#E8C94A;border-bottom-color:rgba(201,162,39,.5);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-masuk{padding:8px 20px;border:1.5px solid rgba(201,162,39,.55);border-radius:8px;background:transparent;color:#E8C94A;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-masuk:hover{background:rgba(201,162,39,.12);}
+.btn-daftar{padding:8px 20px;border:none;border-radius:8px;background:linear-gradient(135deg,#C9A227,#E8C94A);color:#0B1F4B;font-size:11px;font-weight:800;cursor:pointer;}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;}
+.mob-nav{display:none;background:rgba(8,20,58,.98);padding:16px 28px;flex-direction:column;gap:14px;}
+.mob-nav.open{display:flex;}
+.mob-lnk{color:rgba(255,255,255,.8);font-size:14px;font-weight:600;cursor:pointer;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+/* PROFILE */
+.profile-wrap{position:relative;display:none;}
+.btn-profile{width:42px;height:42px;border-radius:50%;border:2px solid #C9A227;background:rgba(201,162,39,.15);color:#E8C94A;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.pdrop{position:absolute;top:calc(100% + 12px);right:0;width:284px;background:#fff;border-radius:18px;box-shadow:0 24px 64px rgba(11,31,75,.22);border:1px solid #e8edf5;overflow:hidden;display:none;z-index:200;animation:fadeUp .2s ease both;}
+.pdrop.open{display:block;}
+.pdh{background:linear-gradient(135deg,#0B1F4B,#1a3580);padding:20px;display:flex;align-items:center;gap:13px;}
+.pdav{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#C9A227,#E8C94A);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:#0B1F4B;flex-shrink:0;border:2.5px solid rgba(255,255,255,.3);}
+.pdnm{color:#fff;font-size:14px;font-weight:800;}.pdem{color:rgba(255,255,255,.55);font-size:11px;margin-top:2px;}
+.pdb{padding:16px;}
+.pdstats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.pdstat{background:#f8fafc;border-radius:10px;padding:12px;text-align:center;border:1px solid #eef2f8;}
+.pdslbl{font-size:9px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.pdsval{font-size:16px;font-weight:900;color:#0B1F4B;}
+.pddiv{height:1px;background:#f0f4ff;margin:10px 0;}
+.pdrow{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;}
+.pdlbl{color:#94a3b8;}.pdval{font-weight:700;color:#0B1F4B;}
+.btn-logout{width:100%;margin-top:12px;padding:10px;border:none;border-radius:9px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;z-index:9999;background:#0B1F4B;color:#fff;padding:13px 20px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:0 10px 36px rgba(0,0,0,.28);border-left:4px solid #C9A227;transform:translateX(140%);transition:transform .42s cubic-bezier(.23,1,.32,1);max-width:320px;}
+.toast.show{transform:translateX(0);}
+/* STEPBAR */
+#stepbar{display:none;background:#fff;border-bottom:1px solid #e8edf5;padding:12px 0;overflow-x:auto;position:sticky;top:68px;z-index:90;box-shadow:0 2px 10px rgba(11,31,75,.06);}
+.sbi{display:flex;align-items:center;justify-content:center;min-width:520px;padding:0 20px;}
+.sdot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;transition:all .3s;flex-shrink:0;background:#eef2f8;color:#94a3b8;}
+.sdot.done{background:#10b981;color:#fff;}.sdot.active{background:#0B1F4B;color:#fff;}
+.slbl{font-size:11px;font-weight:600;color:#94a3b8;margin-left:7px;white-space:nowrap;}
+.slbl.done{color:#10b981;}.slbl.active{color:#0B1F4B;font-weight:800;}
+.sline{height:2px;width:34px;background:#eef2f8;margin:0 8px;flex-shrink:0;}
+.sline.done{background:#10b981;}
+/* CITY MODAL */
+.overlay{position:fixed;inset:0;background:rgba(8,20,58,.65);backdrop-filter:blur(8px);z-index:800;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.cmodal{background:#fff;border-radius:22px;width:100%;max-width:580px;max-height:82vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.3);position:relative;}
+.cmhead{padding:20px 22px 14px;border-bottom:1px solid #f0f4ff;flex-shrink:0;}
+.cmttl{font-size:15px;font-weight:800;color:#0B1F4B;margin-bottom:12px;}
+.cmsbox{display:flex;align-items:center;gap:10px;border:1.5px solid #e2e8f0;border-radius:11px;padding:11px 14px;background:#f8fafc;}
+.cmsbox:focus-within{border-color:#1e3a8a;background:#fff;}
+.cmsbox input{border:none;outline:none;background:transparent;font-size:14px;font-weight:500;color:#0B1F4B;flex:1;}
+.cmsbox input::placeholder{color:#94a3b8;}
+.cmbody{overflow-y:auto;flex:1;}
+.cmreg{padding:9px 22px 5px;font-size:10px;font-weight:700;letter-spacing:2px;color:#94a3b8;text-transform:uppercase;background:#f8fafc;border-bottom:1px solid #f0f4ff;position:sticky;top:0;}
+.cmcity{padding:12px 22px;display:flex;align-items:center;gap:13px;cursor:pointer;border-bottom:1px solid #f8fafc;transition:background .15s;}
+.cmcity:hover{background:#f0f4ff;}.cmcity.sel{background:#eef4ff;}
+.cmflag{font-size:22px;flex-shrink:0;}.cmcode{font-size:15px;font-weight:900;color:#0B1F4B;width:42px;flex-shrink:0;}
+.cmname{font-size:13px;font-weight:700;color:#0B1F4B;}.cmap{font-size:11px;color:#94a3b8;margin-top:1px;}
+.cmclose{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:#f0f4ff;cursor:pointer;font-size:15px;color:#64748b;display:flex;align-items:center;justify-content:center;}
+/* LANDING */
+.lhero{min-height:100vh;background:linear-gradient(155deg,#04091a 0%,#080f2f 35%,#0d1f5f 65%,#060e28 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 80px;}
+.lhgrid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;}
+.lhga{position:absolute;top:-10%;left:-5%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.09),transparent 65%);pointer-events:none;}
+.lhgb{position:absolute;bottom:-15%;right:-5%;width:55vw;height:55vw;border-radius:50%;background:radial-gradient(circle,rgba(30,58,138,.22),transparent 65%);pointer-events:none;}
+.lhplane{position:absolute;right:4%;top:54%;transform:translateY(-50%);font-size:260px;opacity:.032;animation:floatY 7s ease-in-out infinite;pointer-events:none;}
+.lhinner{position:relative;z-index:2;text-align:center;max-width:860px;}
+.lhbadge{display:inline-flex;align-items:center;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.28);border-radius:100px;padding:8px 24px;margin-bottom:28px;animation:fadeUp .65s ease both;}
+.lhbadge span{color:#E8C94A;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.lhh1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,74px);color:#fff;line-height:1.07;margin-bottom:18px;animation:fadeUp .7s .08s ease both;}
+.lhh1 em{color:#E8C94A;}
+.lhp{color:rgba(255,255,255,.52);font-size:15px;line-height:1.85;max-width:560px;margin:0 auto 48px;animation:fadeUp .7s .16s ease both;}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:52px;animation:fadeUp .7s .24s ease both;}
+.stat{padding:18px 40px;border-right:1px solid rgba(255,255,255,.09);text-align:center;}
+.stat:last-child{border-right:none;}
+.stnum{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);font-weight:700;color:#E8C94A;line-height:1;}
+.stlbl{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:2.5px;text-transform:uppercase;margin-top:7px;font-weight:600;}
+.scrollhint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;animation:pulse 2.5s ease-in-out infinite;}
+.scrolllbl{color:rgba(255,255,255,.38);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;}
+.scrollarr{width:26px;height:26px;border:1.5px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:12px;}
+/* FLEET */
+.fleet-sec{background:#fff;padding:80px 40px;}
+.secey{text-align:center;font-size:10px;font-weight:700;letter-spacing:3px;color:#C9A227;text-transform:uppercase;margin-bottom:10px;}
+.sech2{text-align:center;font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,42px);color:#0B1F4B;margin-bottom:46px;}
+.sech2 em{color:#1e3a8a;font-style:italic;}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;max-width:1100px;margin:0 auto 64px;}
+.fcrd{border-radius:17px;border:1.5px solid #eef2f8;padding:22px 15px 18px;text-align:center;background:#fafbff;transition:all .3s;}
+.fcrd:hover{border-color:#1e3a8a;box-shadow:0 12px 38px rgba(11,31,75,.1);transform:translateY(-5px);}
+.ficon{font-size:48px;margin-bottom:11px;display:block;}
+.fmodel{font-size:14px;font-weight:900;color:#0B1F4B;margin-bottom:4px;}
+.fseats{font-size:11px;color:#94a3b8;font-weight:600;margin-bottom:11px;}
+.frange{display:inline-block;border-radius:100px;padding:4px 12px;font-size:10px;font-weight:700;}
+.rs{background:#f0fdf4;color:#16a34a;}.rm{background:#eff6ff;color:#1d4ed8;}.rl{background:#fff7ed;color:#ea580c;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:1100px;margin:0 auto;}
+.wcrd{border-radius:15px;border:1.5px solid #eef2f8;padding:24px 18px;background:#fafbff;transition:all .3s;}
+.wcrd:hover{border-color:#1e3a8a;box-shadow:0 10px 30px rgba(11,31,75,.09);transform:translateY(-4px);}
+.wicon{font-size:32px;margin-bottom:11px;}.wtitle{font-size:14px;font-weight:800;color:#0B1F4B;margin-bottom:7px;}
+.wdesc{font-size:12px;color:#64748b;line-height:1.75;}
+.cta-sec{background:linear-gradient(145deg,#0B1F4B,#132257,#0e2d70);padding:80px 40px;text-align:center;position:relative;overflow:hidden;}
+.ctagrid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;}
+.ctah2{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,48px);color:#fff;margin-bottom:14px;position:relative;z-index:2;}
+.ctap{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:36px;position:relative;z-index:2;}
+.btn-pesan{padding:16px 52px;border:none;border-radius:14px;background:linear-gradient(135deg,#C9A227,#E8C94A);color:#0B1F4B;font-size:16px;font-weight:900;cursor:pointer;letter-spacing:1px;box-shadow:0 12px 42px rgba(201,162,39,.4);position:relative;z-index:2;transition:all .3s;}
+.btn-pesan:hover{transform:translateY(-3px);box-shadow:0 20px 54px rgba(201,162,39,.55);}
+/* LOGIN */
+.login-bg{min-height:100vh;background:linear-gradient(155deg,#060f2a,#0e1e50,#0d2e70);display:flex;align-items:center;justify-content:center;padding:90px 20px 60px;position:relative;overflow:hidden;}
+.lbgrid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;}
+.auth-card{background:#fff;border-radius:24px;padding:40px 36px;width:100%;max-width:425px;box-shadow:0 40px 100px rgba(0,0,0,.32);position:relative;z-index:2;}
+.alogo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px;}
+.alogo-txt{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#0B1F4B;letter-spacing:2px;}
+.atabs{display:flex;gap:4px;background:#f8fafc;border-radius:10px;padding:4px;margin-bottom:24px;}
+.atab{flex:1;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:#94a3b8;transition:all .22s;}
+.atab.active{background:#fff;color:#0B1F4B;box-shadow:0 2px 10px rgba(11,31,75,.1);}
+.afield{margin-bottom:14px;}
+.albl{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;display:block;}
+.ainp{width:100%;padding:13px 15px;border:1.5px solid #e2e8f0;border-radius:11px;font-size:14px;font-weight:600;color:#0B1F4B;background:#f8fafc;outline:none;transition:all .2s;}
+.ainp:focus{border-color:#1e3a8a;background:#fff;}
+.aerr{font-size:12px;color:#ef4444;margin:-8px 0 11px;display:none;background:#fef2f2;padding:8px 12px;border-radius:8px;border-left:3px solid #ef4444;}
+.btn-auth{width:100%;padding:14px;border:none;border-radius:11px;background:linear-gradient(135deg,#0B1F4B,#1e3a8a);color:#fff;font-size:14px;font-weight:800;cursor:pointer;letter-spacing:1px;margin-top:4px;}
+.asw{text-align:center;margin-top:13px;font-size:12px;color:#94a3b8;}
+.asw span{color:#1e3a8a;font-weight:700;cursor:pointer;}
+/* BOOK */
+.book-hero{background:linear-gradient(155deg,#060f2a,#0e1e50,#0d2e70);padding:116px 24px 52px;position:relative;overflow:hidden;}
+.bhgrid{position:absolute;inset:0;opacity:.05;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;}
+.bhglow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(201,162,39,.09),transparent);pointer-events:none;}
+.bhh1{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,54px);color:#fff;text-align:center;margin-bottom:9px;position:relative;z-index:2;}
+.bhp{color:rgba(255,255,255,.5);text-align:center;font-size:13px;margin-bottom:32px;position:relative;z-index:2;}
+.bk-card{background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(6,15,42,.44);padding:26px 24px;max-width:920px;margin:0 auto;position:relative;z-index:2;}
+.ttabs{display:flex;gap:4px;background:#f8fafc;border-radius:10px;padding:4px;margin-bottom:18px;}
+.ttab{flex:1;padding:9px 4px;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:#94a3b8;transition:all .2s;}
+.ttab.active{background:#fff;color:#0B1F4B;box-shadow:0 2px 10px rgba(11,31,75,.1);}
+.fromto{display:flex;align-items:flex-end;gap:8px;margin-bottom:12px;}
+.cpf{flex:1;}.fl{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;}
+.fb{border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#f8fafc;display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .2s;min-height:64px;}
+.fb:hover{border-color:#1e3a8a;background:#fff;}
+.fi{font-size:17px;flex-shrink:0;}.ccode{font-size:22px;font-weight:900;color:#0B1F4B;line-height:1;}.csub{font-size:11px;color:#94a3b8;margin-top:2px;}
+.swapbtn{width:42px;height:42px;border-radius:50%;border:2px solid #e2e8f0;background:#fff;cursor:pointer;font-size:15px;color:#1e3a8a;flex-shrink:0;margin-bottom:2px;transition:all .25s;}
+.swapbtn:hover{background:#0B1F4B;color:#fff;border-color:#0B1F4B;transform:rotate(180deg);}
+.dprow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:18px;}
+.dinp{border:none;outline:none;background:transparent;font-size:13px;font-weight:700;color:#0B1F4B;flex:1;cursor:pointer;width:100%;}
+.paxbox{cursor:default;justify-content:space-between;}
+.paxnum{font-size:21px;font-weight:900;color:#0B1F4B;}.paxlbls{font-size:10px;color:#94a3b8;}
+.paxbtns{display:flex;gap:7px;}
+.paxbtn{width:29px;height:29px;border-radius:50%;border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;font-size:15px;font-weight:700;color:#0B1F4B;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.paxbtn:hover{background:#0B1F4B;color:#fff;border-color:#0B1F4B;}
+.btn-search{width:100%;padding:16px;border-radius:13px;border:none;background:linear-gradient(135deg,#0B1F4B,#1e3a8a);color:#fff;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 26px rgba(11,31,75,.3);transition:all .3s;}
+.btn-search:hover{transform:translateY(-2px);}
+.res-area{background:#f4f6fb;padding:24px 16px 40px;}
+.restop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:900px;margin:0 auto 14px;}
+.resum{font-size:13px;color:#64748b;font-weight:600;}
+.spills{display:flex;gap:7px;}
+.spill{padding:7px 14px;border-radius:100px;border:1.5px solid #e2e8f0;background:#fff;font-size:11px;font-weight:700;color:#94a3b8;cursor:pointer;transition:all .2s;}
+.spill.active{background:#0B1F4B;color:#fff;border-color:#0B1F4B;}
+.spill:hover:not(.active){border-color:#1e3a8a;color:#1e3a8a;}
+.fc{background:#fff;border-radius:16px;border:2px solid #e8edf5;padding:18px 20px;margin-bottom:12px;cursor:pointer;display:grid;grid-template-columns:82px 1fr auto;gap:16px;align-items:center;transition:all .25s;max-width:900px;margin-left:auto;margin-right:auto;}
+.fc:hover{border-color:#1e3a8a;box-shadow:0 8px 28px rgba(11,31,75,.1);transform:translateY(-2px);}
+.fc.sel{border-color:#0B1F4B;box-shadow:0 8px 32px rgba(11,31,75,.15);transform:translateY(-2px);}
+.fcal{text-align:center;}
+.fclogo{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#0B1F4B,#1e3a8a);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;}
+.fcan{font-size:9px;color:#94a3b8;font-weight:700;}
+.fcfid{font-size:10px;font-weight:800;color:#64748b;background:#f0f4ff;border-radius:5px;padding:2px 7px;margin-top:3px;display:inline-block;}
+.fcac{font-size:9px;font-weight:700;color:#1e3a8a;margin-top:3px;}
+.fctimes{display:flex;align-items:center;gap:14px;}
+.fctb{text-align:center;}.fct{font-size:24px;font-weight:900;color:#0B1F4B;line-height:1;}.fcc{font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px;}
+.fcmid{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.fcdur{font-size:11px;color:#94a3b8;font-weight:600;}
+.fcline{width:100%;height:2px;background:#e8edf5;display:flex;align-items:center;justify-content:center;}
+.fcline span{background:#fff;padding:0 5px;font-size:13px;color:#1e3a8a;}
+.fcstp{font-size:10px;font-weight:700;}.fcstp.direct{color:#10b981;}.fcstp.transit{color:#C9A227;}
+.fcwarn{font-size:11px;font-weight:700;color:#ef4444;margin-top:6px;}
+.fcaci{font-size:10px;color:#94a3b8;margin-top:5px;}
+.fcpc{text-align:right;min-width:120px;}
+.fcfrom{font-size:10px;color:#94a3b8;margin-bottom:2px;}.fcprice{font-size:20px;font-weight:900;color:#0B1F4B;}.fcper{font-size:10px;color:#94a3b8;margin-top:2px;}
+.fcpbtn{display:block;width:100%;margin-top:9px;padding:9px;border-radius:9px;background:#f0f4ff;color:#0B1F4B;font-size:11px;font-weight:700;border:none;cursor:pointer;transition:all .2s;}
+.fcpbtn.picked{background:#0B1F4B;color:#fff;}
+.botbar{background:linear-gradient(135deg,#0B1F4B,#1e3a8a);border-radius:16px;padding:18px 22px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:900px;margin-left:auto;margin-right:auto;}
+.barsub{color:rgba(255,255,255,.6);font-size:11px;margin-bottom:3px;}
+.bartitle{color:#fff;font-size:14px;font-weight:800;}.barprice{color:#E8C94A;font-size:18px;font-weight:900;margin-top:3px;}
+.btn-gold{padding:12px 26px;border:none;border-radius:12px;background:linear-gradient(135deg,#C9A227,#E8C94A);color:#0B1F4B;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:all .25s;}
+.btn-gold:hover{box-shadow:0 6px 20px rgba(201,162,39,.45);}
+/* PAGE BANNER */
+.pgbanner{background:linear-gradient(135deg,#0B1F4B,#1e3a8a);padding:106px 26px 20px;}
+.pgbsub{color:rgba(255,255,255,.6);font-size:11px;margin-bottom:4px;}
+.pgbtitle{color:#fff;font-size:18px;font-weight:800;}.pgbdesc{color:rgba(255,255,255,.6);font-size:12px;margin-top:3px;}
+.pgbody{max-width:900px;margin:0 auto;padding:24px 14px;}
+/* CLASS */
+.clsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px;}
+.clscrd{border-radius:17px;overflow:hidden;cursor:pointer;border:2.5px solid #e8edf5;background:#fff;transition:all .28s;}
+.clscrd:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,31,75,.1);}
+.clscrd.selected{transform:translateY(-5px);}
+.clsband{padding:15px 16px 12px;}.clsemoji{font-size:28px;margin-bottom:7px;}.clsnm{font-size:14px;font-weight:900;color:#fff;}
+.clsbadge{display:inline-block;background:rgba(255,255,255,.2);border-radius:100px;padding:2px 9px;font-size:9px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-top:5px;}
+.clsbody{padding:12px 14px 14px;}
+.clsperks{margin:0;padding:0;list-style:none;}
+.clsperks li{font-size:11px;color:#475569;padding:3px 0;display:flex;align-items:flex-start;gap:5px;border-bottom:1px dashed #f0f4ff;}
+.clsperks li::before{content:"✓";color:#10b981;font-weight:800;flex-shrink:0;}
+.clsextra{font-size:11px;color:#94a3b8;margin-top:10px;}.clsfree{font-size:11px;color:#10b981;font-weight:700;margin-top:10px;}
+.clsprice{font-size:17px;font-weight:900;color:#0B1F4B;margin-top:3px;}.clsper{font-size:10px;color:#94a3b8;}
+.clssel{display:none;margin-top:9px;text-align:center;border-radius:7px;padding:7px;font-size:11px;font-weight:800;color:#fff;}
+.clscrd.selected .clssel{display:block;}
+/* MEAL */
+.mealpax{margin-bottom:24px;}.mealpaxtl{font-size:14px;font-weight:800;color:#0B1F4B;margin-bottom:12px;}
+.mealgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;}
+.mealcrd{border:2px solid #e8edf5;border-radius:13px;padding:13px 14px;cursor:pointer;background:#fff;transition:all .2s;}
+.mealcrd:hover{border-color:#c7d2fe;}.mealcrd.selected{border-color:#1e3a8a;background:#f0f4ff;}
+.me{font-size:24px;margin-bottom:7px;}.mn{font-size:12px;font-weight:800;color:#0B1F4B;margin-bottom:3px;}
+.md{font-size:11px;color:#64748b;line-height:1.6;margin-bottom:7px;}.mp{font-size:14px;font-weight:800;}
+.mp.paid{color:#0B1F4B;}.mp.free{color:#10b981;}
+/* SEATS */
+.seatleg{display:flex;gap:12px;margin-bottom:15px;flex-wrap:wrap;}
+.legit{display:flex;align-items:center;gap:6px;}
+.legbox{width:21px;height:21px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;}
+.legbox.av{background:#f0f4ff;color:#1e3a8a;border:1.5px solid #c7d2fe;}
+.legbox.ch{background:#0B1F4B;color:#fff;border:1.5px solid #0B1F4B;}
+.legbox.bl{background:#e8edf5;color:#b0b8c1;border:1.5px solid #cbd5e1;}
+.legbox.ex{background:#fef9e7;color:#C9A227;border:1.5px solid #fde68a;}
+.legit span{font-size:11px;color:#64748b;}
+.seatwrap{background:#fff;border-radius:19px;padding:18px 12px;box-shadow:0 4px 18px rgba(11,31,75,.08);border:2px solid #e8edf5;overflow-x:auto;}
+.planenose{text-align:center;font-size:36px;color:#94a3b8;margin-bottom:8px;}
+.planelbl{text-align:center;font-size:11px;font-weight:700;color:#64748b;margin-bottom:13px;background:#f8fafc;border-radius:7px;padding:6px;}
+.srow{display:grid;gap:3px;margin-bottom:3px;}
+.srownum{display:flex;align-items:center;justify-content:center;font-size:9px;color:#94a3b8;font-weight:700;}
+.scolhdr{text-align:center;font-size:9px;font-weight:800;color:#94a3b8;}
+.seat{height:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;cursor:pointer;transition:all .15s;}
+.seat.av{background:#f0f4ff;color:#1e3a8a;border:1.5px solid #c7d2fe;}
+.seat.ex{background:#fef9e7;color:#C9A227;border:1.5px solid #fde68a;}
+.seat.bl{background:#e8edf5;color:#b0b8c1;border:1.5px solid #cbd5e1;cursor:not-allowed;}
+.seat.ch{background:#0B1F4B;color:#fff;border:1.5px solid #0B1F4B;}
+.seatsbar{margin-top:15px;background:#fff;border-radius:13px;padding:14px 17px;border:2px solid #e8edf5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.seatchosen{font-size:14px;font-weight:800;color:#0B1F4B;margin-top:3px;}
+.btn-navy{padding:12px 22px;border:none;border-radius:11px;background:#e8edf5;color:#94a3b8;font-size:13px;font-weight:800;cursor:not-allowed;transition:all .3s;}
+.btn-navy.ready{background:linear-gradient(135deg,#0B1F4B,#1e3a8a);color:#fff;cursor:pointer;}
+/* PAYMENT */
+.paylayout{display:grid;grid-template-columns:1fr 310px;gap:18px;max-width:950px;margin:0 auto;padding:24px 14px;}
+.paycard{background:#fff;border-radius:15px;box-shadow:0 2px 8px rgba(11,31,75,.06);overflow:hidden;margin-bottom:14px;}
+.paycardbody{padding:20px;}.paycardttl{font-size:14px;font-weight:800;color:#0B1F4B;margin-bottom:13px;}
+.mthgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.mcard{border:2px solid #e8edf5;border-radius:12px;padding:14px 12px;cursor:pointer;background:#f8fafc;transition:all .2s;}
+.mcard:hover{border-color:#c7d2fe;}.mcard.selected{border-color:#0B1F4B;background:#f0f4ff;}
+.mcicon{font-size:26px;margin-bottom:7px;}.mcname{font-size:12px;font-weight:800;color:#0B1F4B;}.mcdesc{font-size:10px;color:#64748b;margin-top:2px;}
+.cv{background:linear-gradient(135deg,#0B1F4B,#1e3a8a);border-radius:14px;padding:20px;margin-bottom:17px;position:relative;overflow:hidden;}
+.cvglow{position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:rgba(201,162,39,.1);pointer-events:none;}
+.cvchip{font-size:20px;margin-bottom:12px;}.cvnum{color:#fff;font-size:17px;font-weight:700;letter-spacing:4px;font-family:monospace;margin-bottom:12px;}
+.cvbot{display:flex;justify-content:space-between;}
+.cvholder{color:rgba(255,255,255,.6);font-size:10px;text-transform:uppercase;letter-spacing:1px;}.cvexp{color:rgba(255,255,255,.6);font-size:10px;}
+.f2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg{display:flex;flex-direction:column;gap:5px;}.fg.full{grid-column:1/-1;}
+.flbl{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;}
+.finp{padding:11px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-weight:600;color:#0B1F4B;background:#f8fafc;outline:none;transition:all .2s;width:100%;}
+.finp:focus{border-color:#1e3a8a;background:#fff;}
+.finp.mono{font-family:monospace;}
+.qrbox{width:170px;height:170px;margin:0 auto;background:#fff;border:3px solid #e2e8f0;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:58px;}
+.ewgrid{display:flex;gap:9px;flex-wrap:wrap;}
+.ewbtn{padding:10px 16px;border:2px solid #e2e8f0;border-radius:11px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;}
+.ewbtn.picked{border-color:#0B1F4B;background:#f0f4ff;}
+.ewbtn span{font-size:12px;font-weight:700;color:#0B1F4B;}
+.bankopt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #e2e8f0;border-radius:11px;margin-bottom:9px;cursor:pointer;background:#fff;transition:all .2s;}
+.bankopt.picked{border-color:#0B1F4B;background:#f0f4ff;}
+.bankico{width:44px;height:32px;border-radius:7px;background:#f0f4ff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.banknm{font-size:13px;font-weight:700;color:#0B1F4B;}.banktp{font-size:11px;color:#94a3b8;}.bankfree{margin-left:auto;font-size:11px;color:#10b981;font-weight:700;}
+.sumcard{background:#fff;border-radius:15px;box-shadow:0 4px 18px rgba(11,31,75,.09);overflow:hidden;position:sticky;top:88px;}
+.sumhead{background:linear-gradient(135deg,#0B1F4B,#132257);padding:14px 18px;}
+.sumhead h3{color:#fff;font-size:13px;font-weight:800;}
+.sumbody{padding:16px 18px;}
+.sumrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #f0f4ff;font-size:12px;}
+.sumrow .sl{color:#64748b;}.sumrow .sv{font-weight:700;color:#0B1F4B;}
+.sumtotal{background:#0B1F4B;border-radius:9px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:13px;}
+.sumtotal span:first-child{color:rgba(255,255,255,.7);font-size:11px;}
+.sumtotal span:last-child{color:#E8C94A;font-size:19px;font-weight:900;}
+.btn-pay{width:100%;margin-top:12px;padding:13px;border:none;border-radius:11px;background:#e8edf5;color:#94a3b8;font-size:13px;font-weight:800;letter-spacing:1px;cursor:not-allowed;transition:all .3s;}
+.btn-pay.ready{background:linear-gradient(135deg,#C9A227,#E8C94A);color:#0B1F4B;cursor:pointer;}
+.paysc{text-align:center;margin-top:9px;font-size:10px;color:#94a3b8;}
+/* LOADING */
+.ldscreen{min-height:100vh;background:linear-gradient(155deg,#060f2a,#0e1e50,#0d2e70);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;position:relative;overflow:hidden;}
+.ldgrid{position:absolute;inset:0;opacity:.05;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;}
+.ldglow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(201,162,39,.07),transparent);pointer-events:none;}
+.ldspinner{width:90px;height:90px;border-radius:50%;border:3px solid rgba(201,162,39,.25);border-top:3px solid #C9A227;animation:spin 1s linear infinite;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;z-index:2;}
+.ldtxt{text-align:center;position:relative;z-index:2;}
+.ldtitle{color:#fff;font-size:20px;font-weight:800;margin-bottom:7px;}.ldphase{color:#E8C94A;font-size:13px;font-weight:600;}
+.progwrap{width:300px;position:relative;z-index:2;}
+.progtrack{background:rgba(255,255,255,.1);border-radius:100px;height:7px;overflow:hidden;}
+.progbar{height:100%;border-radius:100px;background:linear-gradient(90deg,#C9A227,#E8C94A);width:0%;transition:width .1s linear;}
+.proglbls{display:flex;justify-content:space-between;margin-top:7px;}
+.proglbls span:first-child{color:rgba(255,255,255,.45);font-size:10px;}
+.proglbls span:last-child{color:#E8C94A;font-size:10px;font-weight:700;}
+/* SUCCESS */
+.suchero{background:linear-gradient(145deg,#0B1F4B,#132257,#0e2d70);padding:48px 20px;text-align:center;position:relative;overflow:hidden;}
+.sucgrid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.checkring{width:84px;height:84px;border-radius:50%;background:rgba(16,185,129,.15);border:3px solid transparent;display:flex;align-items:center;justify-content:center;font-size:38px;color:#10b981;margin:0 auto 18px;position:relative;z-index:2;opacity:0;}
+.checkring.show{animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards;border-color:#10b981;}
+.suctitle{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,42px);color:#fff;margin-bottom:10px;position:relative;z-index:2;opacity:0;transform:translateY(18px);transition:all .6s .25s;}
+.suctitle.show{opacity:1;transform:translateY(0);}
+.sucsub{color:rgba(255,255,255,.55);font-size:13px;position:relative;z-index:2;opacity:0;transition:all .6s .35s;}
+.sucsub.show{opacity:1;}
+.bcbox{display:inline-block;background:rgba(201,162,39,.12);border:1.5px solid rgba(201,162,39,.4);border-radius:12px;padding:9px 24px;margin-top:16px;position:relative;z-index:2;opacity:0;transition:all .6s .45s;}
+.bcbox.show{opacity:1;}
+.bccode{color:#E8C94A;font-size:22px;font-weight:900;letter-spacing:4px;font-family:monospace;}
+.bclabel{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:3px;}
+.tktwrap{max-width:700px;margin:0 auto;padding:0 13px 44px;}
+.eticket{background:#fff;border-radius:18px;box-shadow:0 24px 64px rgba(11,31,75,.15);overflow:hidden;}
+.tkthead{background:linear-gradient(135deg,#0B1F4B,#1e3a8a);padding:20px 26px;display:flex;justify-content:space-between;align-items:center;}
+.tktairl{display:flex;align-items:center;gap:11px;}
+.tktalnm{color:#fff;font-weight:900;font-size:15px;letter-spacing:2px;}
+.tktcls{background:rgba(201,162,39,.25);border:1px solid rgba(201,162,39,.4);border-radius:6px;padding:2px 8px;font-size:9px;color:#E8C94A;font-weight:700;display:inline-block;margin-top:4px;}
+.tkthr{text-align:right;}.tktfid{color:#E8C94A;font-size:19px;font-weight:900;font-family:monospace;}
+.tktdate{color:rgba(255,255,255,.5);font-size:11px;margin-top:3px;}.tktactype{color:rgba(255,255,255,.38);font-size:10px;margin-top:2px;}
+.tktroute{padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:13px;}
+.tktiata{font-size:46px;font-weight:900;color:#0B1F4B;line-height:1;letter-spacing:-2px;}
+.tktcn{font-size:12px;color:#64748b;font-weight:600;margin-top:3px;}.tkttime{font-size:21px;font-weight:900;color:#0B1F4B;margin-top:7px;}
+.tktmid{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.tktdur{font-size:11px;font-weight:700;color:#94a3b8;}
+.tktline{width:100%;height:2px;background:#e8edf5;display:flex;align-items:center;justify-content:center;}
+.tktline span{background:#fff;padding:0 7px;font-size:17px;color:#1e3a8a;}
+.tktstop{font-size:10px;font-weight:700;color:#10b981;}
+.tktperf{display:flex;align-items:center;margin:0 -2px;}
+.perfn{width:22px;height:22px;border-radius:50%;background:#f4f6fb;flex-shrink:0;border:2px solid #e8edf5;}
+.perfn.l{margin-left:-11px;}.perfn.r{margin-right:-11px;}
+.perfdash{flex:1;border-top:2px dashed #e8edf5;}
+.tktinfogrid{padding:18px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.tiglbl{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px;}
+.tigval{font-size:12px;font-weight:800;color:#0B1F4B;}.tigval.green{color:#10b981;}
+.tktfoot{background:#f8fafc;padding:13px 26px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e8edf5;flex-wrap:wrap;gap:9px;}
+.bcwrap{display:flex;gap:2px;align-items:flex-end;}.bcnum{margin-left:8px;font-size:9px;font-family:monospace;color:#94a3b8;align-self:flex-end;}
+.tktacts{display:flex;gap:7px;flex-wrap:wrap;}
+.tktbtn{padding:8px 14px;border:1.5px solid #e2e8f0;border-radius:8px;background:#fff;color:#0B1F4B;font-size:11px;font-weight:700;cursor:pointer;}
+.tktbtnp{background:#0B1F4B;color:#fff;border-color:#0B1F4B;}
+.paystrip{background:#fff;border-radius:14px;padding:17px 20px;margin-top:15px;box-shadow:0 2px 8px rgba(11,31,75,.06);display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+.psi{text-align:center;}.psilbl{font-size:9px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.psival{font-size:14px;font-weight:900;}
+.psival.green{color:#10b981;}.psival.blue{color:#1e3a8a;}.psival.gray{color:#64748b;}
+.nssec{margin-top:20px;}.nsttl{font-size:15px;font-weight:800;color:#0B1F4B;margin-bottom:12px;}
+.nsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.nscrd{background:#fff;border-radius:12px;padding:15px 12px;text-align:center;cursor:pointer;border:1.5px solid #e8edf5;transition:all .22s;}
+.nscrd:hover{transform:translateY(-3px);box-shadow:0 7px 20px rgba(11,31,75,.1);}
+.nsicon{font-size:26px;margin-bottom:8px;}.nsnm{font-size:12px;font-weight:800;color:#0B1F4B;margin-bottom:3px;}.nsdesc{font-size:10px;color:#94a3b8;}
+.btn-again{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0B1F4B,#1e3a8a);color:#fff;padding:13px 34px;border-radius:13px;border:none;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;box-shadow:0 6px 22px rgba(11,31,75,.27);transition:all .3s;}
+/* RESPONSIVE */
+@media(max-width:900px){.paylayout{grid-template-columns:1fr;}.sumcard{position:static;}.nsgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){
+#navbar{padding:0 18px;}.nav-links,.btn-masuk,.btn-daftar{display:none;}.hamburger{display:block;}
+.stats{flex-wrap:wrap;}.stat{padding:13px 20px;border-right:none;border-bottom:1px solid rgba(255,255,255,.09);}
+.bk-card{padding:18px 13px;}.fromto{flex-direction:column;gap:10px;}.swapbtn{transform:rotate(90deg);margin:0 auto;}
+.dprow{grid-template-columns:1fr 1fr;}.clsgrid{grid-template-columns:1fr 1fr;}
+.fc{grid-template-columns:1fr;gap:11px;}.tktinfogrid{grid-template-columns:repeat(2,1fr);}
+.paystrip{grid-template-columns:1fr;}.tktroute{flex-direction:column;text-align:center;}.tktmid{width:100%;}
+.fleet-sec,.cta-sec{padding:50px 18px;}.paylayout{padding:14px 11px;}.mthgrid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:520px){.clsgrid{grid-template-columns:1fr;}.nsgrid{grid-template-columns:1fr 1fr;}.dprow{grid-template-columns:1fr;}.f2col{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav id="navbar" class="solid">
+  <div class="nav-logo" onclick="NAV('landing')">
+    <svg width="34" height="34" viewBox="0 0 80 80" fill="none">
+      <polygon points="10,60 28,20 38,45 28,45" fill="white" opacity="0.92"/>
+      <polygon points="28,20 46,60 38,45 28,45" fill="white" opacity="0.92"/>
+      <path d="M38,30 Q60,10 72,22 Q55,28 38,45 Z" fill="url(#ng)"/>
+      <defs><linearGradient id="ng" x1="38" y1="30" x2="72" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#C9A227"/><stop offset="100%" stop-color="#F5E6A3"/></linearGradient></defs>
+    </svg>
+    <span class="nav-logo-txt">WITA</span>
+  </div>
+  <div class="nav-links">
+    <span class="nav-lnk" onclick="NAV('landing')">Beranda</span>
+    <span class="nav-lnk" onclick="requireLogin()">Pesan Tiket</span>
+    <span class="nav-lnk">Destinasi</span>
+    <span class="nav-lnk">Promo</span>
+    <span class="nav-lnk">Bantuan</span>
+  </div>
+  <div class="nav-right">
+    <button class="btn-masuk" id="btn-masuk" onclick="NAV('login')">Masuk</button>
+    <button class="btn-daftar" id="btn-daftar" onclick="NAV('login');setTimeout(function(){switchAuth('register');},80)">Daftar</button>
+    <div class="profile-wrap" id="profile-wrap">
+      <button class="btn-profile" onclick="togglePd()">&#128100;</button>
+      <div class="pdrop" id="pdrop">
+        <div class="pdh"><div class="pdav" id="pdav">A</div><div><div class="pdnm" id="pdnm">-</div><div class="pdem" id="pdem">-</div></div></div>
+        <div class="pdb">
+          <div class="pdstats">
+            <div class="pdstat"><div class="pdslbl">Penerbangan</div><div class="pdsval" id="pdflights">0</div></div>
+            <div class="pdstat"><div class="pdslbl">Pengeluaran</div><div class="pdsval" id="pdspent">Rp 0</div></div>
+          </div>
+          <div class="pddiv"></div>
+          <div class="pdrow"><span class="pdlbl">Username</span><span class="pdval" id="pduname">-</span></div>
+          <div class="pdrow"><span class="pdlbl">Password</span><span class="pdval">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</span></div>
+          <button class="btn-logout" onclick="doLogout()">Keluar dari Akun</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" onclick="toggleMob()">&#9776;</button>
+  </div>
+</nav>
+<div class="mob-nav" id="mob-nav">
+  <span class="mob-lnk" onclick="NAV('landing');closeMob()">Beranda</span>
+  <span class="mob-lnk" onclick="requireLogin();closeMob()">Pesan Tiket</span>
+  <span class="mob-lnk">Destinasi</span>
+  <span class="mob-lnk">Promo</span>
+  <span class="mob-lnk">Bantuan</span>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="city-overlay" onclick="closeCityOverlay(event)">
+  <div class="cmodal">
+    <button class="cmclose" onclick="closeCityModal()">&#10005;</button>
+    <div class="cmhead">
+      <div class="cmttl" id="cmttl">Pilih Kota</div>
+      <div class="cmsbox"><span>&#128269;</span><input id="cmq" placeholder="Cari kota, bandara, kode..." oninput="filterCities()"/></div>
+    </div>
+    <div class="cmbody" id="cmbody"></div>
+  </div>
+</div>
+
+<div id="stepbar"><div class="sbi" id="sbi"></div></div>
+
+<!-- PAGE LANDING -->
+<div id="pg-landing" style="display:block">
+  <div class="lhero">
+    <div class="lhgrid"></div><div class="lhga"></div><div class="lhgb"></div>
+    <div class="lhplane">&#9992;</div>
+    <div class="lhinner">
+      <div class="lhbadge"><span>&#10022; Indonesia's Pride Airline</span></div>
+      <h1 class="lhh1">Welcome Aboard To<br><em>WITA Airways</em></h1>
+      <p class="lhp">Maskapai kebanggaan Indonesia dengan armada modern, rute terluas, dan pengalaman terbang terbaik untuk setiap perjalanan Anda.</p>
+      <div class="stats">
+        <div class="stat"><div class="stnum" data-target="274" data-suf="">0</div><div class="stlbl">Armada</div></div>
+        <div class="stat"><div class="stnum" data-target="271" data-suf="">0</div><div class="stlbl">Global Routes</div></div>
+        <div class="stat"><div class="stnum" data-target="100" data-suf="+">0</div><div class="stlbl">Destinasi</div></div>
+        <div class="stat"><div class="stnum" data-target="98" data-suf="%">0</div><div class="stlbl">On-Time</div></div>
+      </div>
+    </div>
+    <div class="scrollhint"><span class="scrolllbl">Scroll ke bawah</span><div class="scrollarr">&#8595;</div></div>
+  </div>
+  <div class="fleet-sec">
+    <div class="secey">&#10022; Fleet</div>
+    <h2 class="sech2">Armada <em>WITA Airways</em></h2>
+    <div class="fleet-grid">
+      <div class="fcrd"><span class="ficon">&#9992;</span><div class="fmodel">Airbus A320neo</div><div class="fseats">Narrow-body &middot; 180 kursi</div><div class="frange rs">Pendek &ndash; Menengah</div></div>
+      <div class="fcrd"><span class="ficon">&#9992;</span><div class="fmodel">Boeing 737 MAX 10</div><div class="fseats">Narrow-body &middot; 188 kursi</div><div class="frange rs">Pendek &ndash; Menengah</div></div>
+      <div class="fcrd"><span class="ficon">&#9992;</span><div class="fmodel">Airbus A350-1000</div><div class="fseats">Wide-body &middot; 369 kursi</div><div class="frange rm">Menengah &ndash; Jauh</div></div>
+      <div class="fcrd"><span class="ficon">&#9992;</span><div class="fmodel">Boeing 777-9</div><div class="fseats">Wide-body &middot; 426 kursi</div><div class="frange rm">Menengah &ndash; Jauh</div></div>
+      <div class="fcrd"><span class="ficon">&#9992;</span><div class="fmodel">Airbus A380-800</div><div class="fseats">Super wide-body &middot; 555 kursi</div><div class="frange rl">Rute Jarak Jauh</div></div>
+    </div>
+    <div class="secey">&#10022; Keunggulan</div>
+    <h2 class="sech2">Mengapa <em>WITA Airways?</em></h2>
+    <div class="why-grid">
+      <div class="wcrd"><div class="wicon">&#128737;&#65039;</div><div class="wtitle">Keamanan Terjamin</div><div class="wdesc">Sertifikasi IOSA &amp; standar keselamatan internasional tertinggi.</div></div>
+      <div class="wcrd"><div class="wicon">&#9201;&#65039;</div><div class="wtitle">98% On-Time</div><div class="wdesc">Komitmen ketepatan waktu terbaik, konsisten sepanjang tahun.</div></div>
+      <div class="wcrd"><div class="wicon">&#128186;</div><div class="wtitle">Kursi Nyaman</div><div class="wdesc">Leg-room ekstra, hiburan layar sentuh, dan Wi-Fi di semua penerbangan.</div></div>
+      <div class="wcrd"><div class="wicon">&#127859;</div><div class="wtitle">Kuliner Terbaik</div><div class="wdesc">Menu chef on-board, cita rasa Nusantara dan internasional premium.</div></div>
+      <div class="wcrd"><div class="wicon">&#127915;</div><div class="wtitle">Harga Transparan</div><div class="wdesc">Tidak ada biaya tersembunyi. Harga yang Anda lihat adalah yang dibayar.</div></div>
+      <div class="wcrd"><div class="wicon">&#127758;</div><div class="wtitle">100+ Destinasi</div><div class="wdesc">Kota-kota terpopuler di Indonesia, Asia, dan seluruh dunia.</div></div>
+    </div>
+  </div>
+  <div class="cta-sec">
+    <div class="ctagrid"></div>
+    <h2 class="ctah2">Siap Terbang Bersama Kami?</h2>
+    <p class="ctap">Temukan harga terbaik untuk ratusan rute domestik dan internasional</p>
+    <button class="btn-pesan" onclick="requireLogin()">&#9992; &nbsp;Pesan Tiketmu!</button>
+  </div>
+</div>
+
+<!-- PAGE LOGIN -->
+<div id="pg-login" style="display:none">
+  <div class="login-bg"><div class="lbgrid"></div>
+    <div class="auth-card">
+      <div class="alogo">
+        <svg width="30" height="30" viewBox="0 0 80 80" fill="none"><polygon points="10,60 28,20 38,45 28,45" fill="#0B1F4B" opacity="0.9"/><polygon points="28,20 46,60 38,45 28,45" fill="#0B1F4B" opacity="0.9"/><path d="M38,30 Q60,10 72,22 Q55,28 38,45 Z" fill="#C9A227"/></svg>
+        <span class="alogo-txt">WITA Airways</span>
+      </div>
+      <div class="atabs">
+        <button class="atab active" id="tab-login" onclick="switchAuth('login')">Masuk</button>
+        <button class="atab" id="tab-register" onclick="switchAuth('register')">Daftar</button>
+      </div>
+      <div id="form-login">
+        <div class="afield"><label class="albl">Username</label><input class="ainp" id="l-user" placeholder="Masukkan username" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+        <div class="afield"><label class="albl">Password</label><input class="ainp" id="l-pass" type="password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+        <div class="aerr" id="l-err">Username atau password salah!</div>
+        <button class="btn-auth" onclick="doLogin()">Masuk ke Akun</button>
+        <p class="asw">Belum punya akun? <span onclick="switchAuth('register')">Daftar sekarang</span></p>
+      </div>
+      <div id="form-register" style="display:none">
+        <div class="afield"><label class="albl">Username</label><input class="ainp" id="r-user" placeholder="Buat username unik"/></div>
+        <div class="afield"><label class="albl">Email</label><input class="ainp" id="r-email" type="email" placeholder="alamat@email.com"/></div>
+        <div class="afield"><label class="albl">Password</label><input class="ainp" id="r-pass" type="password" placeholder="Minimal 6 karakter"/></div>
+        <div class="aerr" id="r-err">Username sudah digunakan!</div>
+        <button class="btn-auth" onclick="doRegister()">Buat Akun Gratis</button>
+        <p class="asw">Sudah punya akun? <span onclick="switchAuth('login')">Masuk</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BOOK -->
+<div id="pg-book" style="display:none">
+  <div class="book-hero">
+    <div class="bhgrid"></div><div class="bhglow"></div>
+    <h1 class="bhh1">Cari Penerbanganmu</h1>
+    <p class="bhp">100+ destinasi domestik &amp; internasional &middot; 5 tipe armada &middot; Harga transparan</p>
+    <div class="bk-card">
+      <div class="ttabs">
+        <button class="ttab active" onclick="setTrip('pp',this)">&#8644; Pulang Pergi</button>
+        <button class="ttab" onclick="setTrip('ow',this)">&#8594; Sekali Jalan</button>
+        <button class="ttab" onclick="setTrip('mc',this)">&#8853; Multi-Kota</button>
+      </div>
+      <div class="fromto">
+        <div class="cpf"><div class="fl">Dari</div>
+          <div class="fb" onclick="openCityModal('from')"><span class="fi">&#128747;</span><div><div class="ccode" id="from-code">CGK</div><div class="csub" id="from-sub">Jakarta &middot; Soekarno-Hatta</div></div></div>
+        </div>
+        <button class="swapbtn" onclick="swapCities()">&#8644;</button>
+        <div class="cpf"><div class="fl">Ke</div>
+          <div class="fb" onclick="openCityModal('to')"><span class="fi">&#128748;</span><div><div class="ccode" id="to-code">DPS</div><div class="csub" id="to-sub">Bali &middot; Ngurah Rai</div></div></div>
+        </div>
+      </div>
+      <div class="dprow">
+        <div><div class="fl">Tanggal Pergi</div><div class="fb"><span class="fi">&#128197;</span><input type="date" id="dep-date" class="dinp"/></div></div>
+        <div id="ret-wrap"><div class="fl">Tanggal Pulang</div><div class="fb"><span class="fi">&#128197;</span><input type="date" id="ret-date" class="dinp"/></div></div>
+        <div><div class="fl">Penumpang</div>
+          <div class="fb paxbox"><div><div class="paxnum" id="pax-num">1</div><div class="paxlbls">Penumpang</div></div>
+            <div class="paxbtns"><button class="paxbtn" onclick="chgPax(-1)">&#8722;</button><button class="paxbtn" onclick="chgPax(1)">+</button></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-search" onclick="doSearch()">&#9992; &nbsp;Cari Penerbangan Sekarang</button>
+    </div>
+  </div>
+  <div id="results-wrap" style="display:none">
+    <div class="res-area">
+      <div class="restop">
+        <div class="resum" id="res-sum"></div>
+        <div class="spills">
+          <div class="spill active" onclick="setSortKey('price',this)">Termurah</div>
+          <div class="spill" onclick="setSortKey('dep',this)">Paling Pagi</div>
+          <div class="spill" onclick="setSortKey('dur',this)">Terpendek</div>
+        </div>
+      </div>
+      <div id="flight-list"></div>
+      <div class="botbar" id="p2-bar" style="display:none">
+        <div><div class="barsub">Penerbangan dipilih</div><div class="bartitle" id="p2-ttl"></div><div class="barprice" id="p2-price"></div></div>
+        <button class="btn-gold" onclick="NAV('class')">Lanjut Pilih Kelas &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE CLASS -->
+<div id="pg-class" style="display:none">
+  <div class="pgbanner" id="p3-banner"></div>
+  <div class="pgbody">
+    <div style="margin-bottom:20px"><h2 style="font-size:19px;font-weight:900;color:#0B1F4B;margin-bottom:5px">Pilih Kelas Penerbangan</h2><p style="color:#64748b;font-size:13px">Harga tambahan ke harga dasar <strong id="p3-base"></strong></p></div>
+    <div class="clsgrid" id="cls-grid"></div>
+    <div class="botbar" id="p3-bar" style="display:none">
+      <div><div class="barsub">Kelas terpilih &middot; <span id="p3-cls-nm"></span></div><div class="barprice" id="p3-total"></div></div>
+      <button class="btn-gold" id="p3-btn" onclick="classNext()">Lanjut &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE MEAL -->
+<div id="pg-meal" style="display:none">
+  <div class="pgbanner"><div class="pgbsub" id="p4-cls"></div><div class="pgbtitle">Pilih Menu Makanan</div><div class="pgbdesc">Santapan premium di ketinggian 36.000 kaki</div></div>
+  <div class="pgbody">
+    <div id="meal-secs"></div>
+    <div class="botbar"><div><div class="barsub">Total biaya makanan</div><div class="barprice" id="meal-disp">Rp 0</div></div><button class="btn-gold" onclick="NAV('seats')">Lanjut Pilih Kursi &#8594;</button></div>
+  </div>
+</div>
+
+<!-- PAGE SEATS -->
+<div id="pg-seats" style="display:none">
+  <div class="pgbanner"><div class="pgbsub" id="p5-sub">Pilih kursi</div><div class="pgbtitle">Denah Kursi Pesawat</div><div class="pgbdesc" id="p5-plane"></div></div>
+  <div class="pgbody" style="max-width:740px">
+    <div class="seatleg">
+      <div class="legit"><div class="legbox av">A</div><span>Tersedia</span></div>
+      <div class="legit"><div class="legbox ch">A</div><span>Dipilih</span></div>
+      <div class="legit"><div class="legbox bl">A</div><span>Terisi</span></div>
+      <div class="legit"><div class="legbox ex">A</div><span>Exit Row</span></div>
+    </div>
+    <div class="seatwrap"><div class="planenose">&#9992;</div><div class="planelbl" id="seat-ac-lbl"></div><div id="seat-map"></div></div>
+    <div class="seatsbar">
+      <div><div class="barsub">Kursi dipilih <span id="seat-cnt">0</span>/<span id="seat-max">1</span></div><div class="seatchosen" id="seat-chosen">Belum ada kursi</div></div>
+      <button class="btn-navy" id="seat-next-btn" onclick="seatNext()">Lanjut ke Pembayaran &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE PAYMENT -->
+<div id="pg-payment" style="display:none">
+  <div class="pgbanner"><div class="pgbtitle">Pembayaran</div><div class="pgbdesc">&#128274; Enkripsi SSL 256-bit</div></div>
+  <div class="paylayout">
+    <div>
+      <div class="paycard"><div class="paycardbody"><div class="paycardttl">Pilih Metode Pembayaran</div>
+        <div class="mthgrid">
+          <div class="mcard" onclick="selMethod('visa',this)"><div class="mcicon">&#128179;</div><div class="mcname">VISA / Mastercard</div><div class="mcdesc">Kartu kredit &amp; debit</div></div>
+          <div class="mcard" onclick="selMethod('qris',this)"><div class="mcicon">&#128247;</div><div class="mcname">QRIS</div><div class="mcdesc">Scan QR dari app apapun</div></div>
+          <div class="mcard" onclick="selMethod('ewallet',this)"><div class="mcicon">&#128241;</div><div class="mcname">E-Wallet</div><div class="mcdesc">GoPay, OVO, DANA, ShopeePay</div></div>
+          <div class="mcard" onclick="selMethod('transfer',this)"><div class="mcicon">&#127970;</div><div class="mcname">Transfer Bank</div><div class="mcdesc">BCA, BNI, Mandiri, BRI</div></div>
+        </div>
+      </div></div>
+      <div class="paycard" id="visa-form" style="display:none"><div class="paycardbody">
+        <div class="cv"><div class="cvglow"></div><div class="cvchip">&#9642;</div><div class="cvnum" id="cv-num">.... .... .... ....</div><div class="cvbot"><div class="cvholder" id="cv-holder">NAMA PEMEGANG</div><div class="cvexp" id="cv-exp">MM/YY</div></div></div>
+        <div class="f2col">
+          <div class="fg full"><div class="flbl">Nomor Kartu</div><input class="finp mono" id="inp-cnum" maxlength="19" placeholder="1234 5678 9012 3456" oninput="fmtCard(this)"/></div>
+          <div class="fg full"><div class="flbl">Nama Pemegang</div><input class="finp" id="inp-cname" placeholder="Sesuai nama di kartu" oninput="updateCV()"/></div>
+          <div class="fg"><div class="flbl">Berlaku Sampai</div><input class="finp mono" id="inp-cexp" maxlength="5" placeholder="MM/YY" oninput="fmtExp(this)"/></div>
+          <div class="fg"><div class="flbl">CVV</div><input class="finp mono" id="inp-ccvv" type="password" maxlength="3" placeholder="..." oninput="updatePayBtn()"/></div>
+        </div>
+      </div></div>
+      <div class="paycard" id="qris-form" style="display:none"><div class="paycardbody" style="text-align:center"><p style="color:#64748b;font-size:13px;margin-bottom:18px">Scan QR Code ini dengan aplikasi apapun</p><div class="qrbox">&#128247;</div><p style="margin-top:12px;font-size:12px;color:#94a3b8">Berlaku 15 menit</p></div></div>
+      <div class="paycard" id="ewallet-form" style="display:none"><div class="paycardbody">
+        <div class="paycardttl">Pilih E-Wallet</div>
+        <div class="ewgrid">
+          <button class="ewbtn" data-ew="GoPay">&#129002; <span>GoPay</span></button>
+          <button class="ewbtn" data-ew="OVO">&#128995; <span>OVO</span></button>
+          <button class="ewbtn" data-ew="DANA">&#128309; <span>DANA</span></button>
+          <button class="ewbtn" data-ew="ShopeePay">&#128992; <span>ShopeePay</span></button>
+        </div>
+      </div></div>
+      <div class="paycard" id="transfer-form" style="display:none"><div class="paycardbody"><div class="paycardttl">Pilih Bank Tujuan</div><div id="bank-list"></div></div></div>
+    </div>
+    <div>
+      <div class="sumcard"><div class="sumhead"><h3>&#128203; Ringkasan Pesanan</h3></div>
+        <div class="sumbody"><div id="sum-rows"></div><div class="sumtotal"><span>Total Pembayaran</span><span id="sum-grand">-</span></div><button class="btn-pay" id="pay-btn" onclick="doPay()">&#128274; Bayar Sekarang</button><p class="paysc">&#128274; Dilindungi SSL 256-bit</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE LOADING -->
+<div id="pg-loading" style="display:none">
+  <div class="ldscreen"><div class="ldgrid"></div><div class="ldglow"></div>
+    <div class="ldspinner">&#9992;</div>
+    <div class="ldtxt"><div class="ldtitle">Memproses Pembayaran...</div><div class="ldphase" id="ld-phase">Menghubungi bank...</div></div>
+    <div class="progwrap"><div class="progtrack"><div class="progbar" id="prog-bar"></div></div><div class="proglbls"><span>Memproses...</span><span id="prog-pct">0%</span></div></div>
+  </div>
+</div>
+
+<!-- PAGE SUCCESS -->
+<div id="pg-success" style="display:none">
+  <div class="suchero"><div class="sucgrid"></div>
+    <div class="checkring" id="check-ring"><span>&#10003;</span></div>
+    <h1 class="suctitle" id="suc-title">Pemesanan Berhasil!</h1>
+    <p class="sucsub" id="suc-sub">E-tiket dikirim ke email. Selamat terbang!</p>
+    <div class="bcbox" id="bc-box"><div class="bccode" id="bc-code"></div><div class="bclabel">Kode Pemesanan</div></div>
+  </div>
+  <div class="tktwrap">
+    <div class="eticket">
+      <div class="tkthead">
+        <div class="tktairl">
+          <svg width="29" height="29" viewBox="0 0 80 80" fill="none"><polygon points="10,60 28,20 38,45 28,45" fill="white" opacity="0.9"/><polygon points="28,20 46,60 38,45 28,45" fill="white" opacity="0.9"/><path d="M38,30 Q60,10 72,22 Q55,28 38,45 Z" fill="url(#tg)"/><defs><linearGradient id="tg" x1="38" y1="30" x2="72" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#C9A227"/><stop offset="100%" stop-color="#F5E6A3"/></linearGradient></defs></svg>
+          <div><div class="tktalnm">WITA AIRWAYS</div><div class="tktcls" id="t-cls-badge"></div></div>
+        </div>
+        <div class="tkthr"><div class="tktfid" id="t-fid"></div><div class="tktdate" id="t-date"></div><div class="tktactype" id="t-actype"></div></div>
+      </div>
+      <div class="tktroute">
+        <div><div class="tktiata" id="t-from"></div><div class="tktcn" id="t-from-city"></div><div class="tkttime" id="t-dep"></div></div>
+        <div class="tktmid"><div class="tktdur" id="t-dur"></div><div class="tktline"><span>&#9992;</span></div><div class="tktstop" id="t-stop"></div></div>
+        <div style="text-align:right"><div class="tktiata" id="t-to"></div><div class="tktcn" id="t-to-city"></div><div class="tkttime" id="t-arr"></div></div>
+      </div>
+      <div class="tktperf"><div class="perfn l"></div><div class="perfdash"></div><div class="perfn r"></div></div>
+      <div class="tktinfogrid" id="tkt-igrid"></div>
+      <div class="tktfoot"><div class="bcwrap" id="bc-wrap"></div><div class="tktacts"><button class="tktbtn" onclick="window.print()">Cetak</button><button class="tktbtn tktbtnp">Download PDF</button></div></div>
+    </div>
+    <div class="paystrip">
+      <div class="psi"><div class="psilbl">Total Dibayar</div><div class="psival green" id="s-total"></div></div>
+      <div class="psi"><div class="psilbl">Metode</div><div class="psival blue" id="s-method"></div></div>
+      <div class="psi"><div class="psilbl">Waktu</div><div class="psival gray" id="s-time"></div></div>
+    </div>
+    <div class="nssec"><div class="nsttl">Langkah Selanjutnya</div>
+      <div class="nsgrid">
+        <div class="nscrd"><div class="nsicon">&#128241;</div><div class="nsnm">Web Check-In</div><div class="nsdesc">24j sebelum terbang</div></div>
+        <div class="nscrd"><div class="nsicon">&#128186;</div><div class="nsnm">Perbarui Kursi</div><div class="nsdesc">Tukar posisi duduk</div></div>
+        <div class="nscrd"><div class="nsicon">&#127976;</div><div class="nsnm">Pesan Hotel</div><div class="nsdesc" id="ns-hotel">Diskon di tujuan</div></div>
+        <div class="nscrd"><div class="nsicon">&#128663;</div><div class="nsnm">Antar-Jemput</div><div class="nsdesc">Transfer bandara</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:26px;padding-bottom:44px"><button class="btn-again" onclick="NAV('book')">&#9992; Pesan Penerbangan Lain</button></div>
+  </div>
+</div>
+<script>
+var CITIES=[
+  {c:"CGK",n:"Jakarta",a:"Soekarno-Hatta Intl",r:"Indonesia"},
+  {c:"DPS",n:"Bali / Denpasar",a:"Ngurah Rai Intl",r:"Indonesia"},
+  {c:"SUB",n:"Surabaya",a:"Juanda Intl",r:"Indonesia"},
+  {c:"UPG",n:"Makassar",a:"Hasanuddin Intl",r:"Indonesia"},
+  {c:"KNO",n:"Medan",a:"Kualanamu Intl",r:"Indonesia"},
+  {c:"BPN",n:"Balikpapan",a:"Sultan Aji Muhammad Sulaiman",r:"Indonesia"},
+  {c:"MDC",n:"Manado",a:"Sam Ratulangi Intl",r:"Indonesia"},
+  {c:"LOP",n:"Lombok",a:"Zainuddin Abdul Madjid Intl",r:"Indonesia"},
+  {c:"PLM",n:"Palembang",a:"Sultan Mahmud Badaruddin II",r:"Indonesia"},
+  {c:"PNK",n:"Pontianak",a:"Supadio Intl",r:"Indonesia"},
+  {c:"BDO",n:"Bandung",a:"Husein Sastranegara",r:"Indonesia"},
+  {c:"JOG",n:"Yogyakarta",a:"Yogyakarta Intl",r:"Indonesia"},
+  {c:"SOC",n:"Solo",a:"Adi Soemarmo Intl",r:"Indonesia"},
+  {c:"SRG",n:"Semarang",a:"Ahmad Yani Intl",r:"Indonesia"},
+  {c:"MLG",n:"Malang",a:"Abdul Rachman Saleh",r:"Indonesia"},
+  {c:"AMQ",n:"Ambon",a:"Pattimura Intl",r:"Indonesia"},
+  {c:"DJJ",n:"Jayapura",a:"Sentani Intl",r:"Indonesia"},
+  {c:"TIM",n:"Timika",a:"Mozes Kilangin Intl",r:"Indonesia"},
+  {c:"BTH",n:"Batam",a:"Hang Nadim Intl",r:"Indonesia"},
+  {c:"PKU",n:"Pekanbaru",a:"Sultan Syarif Kasim II",r:"Indonesia"},
+  {c:"PDG",n:"Padang",a:"Minangkabau Intl",r:"Indonesia"},
+  {c:"TKG",n:"Lampung",a:"Radin Inten II",r:"Indonesia"},
+  {c:"TRK",n:"Tarakan",a:"Juwata Intl",r:"Indonesia"},
+  {c:"SRI",n:"Samarinda",a:"APT Pranoto Intl",r:"Indonesia"},
+  {c:"KDI",n:"Kendari",a:"Haluoleo Intl",r:"Indonesia"},
+  {c:"MTW",n:"Manokwari",a:"Rendani Intl",r:"Indonesia"},
+  {c:"BIK",n:"Biak",a:"Frans Kaisiepo Intl",r:"Indonesia"},
+  {c:"GNS",n:"Gunungsitoli",a:"Binaka Intl",r:"Indonesia"},
+  {c:"SIN",n:"Singapura",a:"Changi Intl",r:"Asia Tenggara"},
+  {c:"KUL",n:"Kuala Lumpur",a:"KLIA",r:"Asia Tenggara"},
+  {c:"BKK",n:"Bangkok",a:"Suvarnabhumi Intl",r:"Asia Tenggara"},
+  {c:"MNL",n:"Manila",a:"Ninoy Aquino Intl",r:"Asia Tenggara"},
+  {c:"HAN",n:"Hanoi",a:"Noi Bai Intl",r:"Asia Tenggara"},
+  {c:"SGN",n:"Ho Chi Minh City",a:"Tan Son Nhat Intl",r:"Asia Tenggara"},
+  {c:"RGN",n:"Yangon",a:"Mingaladon Intl",r:"Asia Tenggara"},
+  {c:"PNH",n:"Phnom Penh",a:"Phnom Penh Intl",r:"Asia Tenggara"},
+  {c:"VTE",n:"Vientiane",a:"Wattay Intl",r:"Asia Tenggara"},
+  {c:"BWN",n:"Bandar Seri Begawan",a:"Brunei Intl",r:"Asia Tenggara"},
+  {c:"DAD",n:"Da Nang",a:"Da Nang Intl",r:"Asia Tenggara"},
+  {c:"CNX",n:"Chiang Mai",a:"Chiang Mai Intl",r:"Asia Tenggara"},
+  {c:"CEB",n:"Cebu",a:"Mactan-Cebu Intl",r:"Asia Tenggara"},
+  {c:"HKT",n:"Phuket",a:"Phuket Intl",r:"Asia Tenggara"},
+  {c:"HKG",n:"Hong Kong",a:"Hong Kong Intl",r:"Asia Timur"},
+  {c:"PEK",n:"Beijing",a:"Capital Intl",r:"Asia Timur"},
+  {c:"PVG",n:"Shanghai",a:"Pudong Intl",r:"Asia Timur"},
+  {c:"ICN",n:"Seoul",a:"Incheon Intl",r:"Asia Timur"},
+  {c:"NRT",n:"Tokyo",a:"Narita Intl",r:"Asia Timur"},
+  {c:"KIX",n:"Osaka",a:"Kansai Intl",r:"Asia Timur"},
+  {c:"TPE",n:"Taipei",a:"Taoyuan Intl",r:"Asia Timur"},
+  {c:"CTU",n:"Chengdu",a:"Shuangliu Intl",r:"Asia Timur"},
+  {c:"FUK",n:"Fukuoka",a:"Fukuoka Intl",r:"Asia Timur"},
+  {c:"PUS",n:"Busan",a:"Gimhae Intl",r:"Asia Timur"},
+  {c:"GZH",n:"Guangzhou",a:"Baiyun Intl",r:"Asia Timur"},
+  {c:"DEL",n:"New Delhi",a:"Indira Gandhi Intl",r:"Asia Selatan"},
+  {c:"BOM",n:"Mumbai",a:"Chhatrapati Shivaji Intl",r:"Asia Selatan"},
+  {c:"CMB",n:"Colombo",a:"Bandaranaike Intl",r:"Asia Selatan"},
+  {c:"DAC",n:"Dhaka",a:"Hazrat Shahjalal Intl",r:"Asia Selatan"},
+  {c:"KTM",n:"Kathmandu",a:"Tribhuvan Intl",r:"Asia Selatan"},
+  {c:"DXB",n:"Dubai",a:"Dubai Intl",r:"Timur Tengah"},
+  {c:"AUH",n:"Abu Dhabi",a:"Zayed Intl",r:"Timur Tengah"},
+  {c:"DOH",n:"Doha",a:"Hamad Intl",r:"Timur Tengah"},
+  {c:"RUH",n:"Riyadh",a:"King Khalid Intl",r:"Timur Tengah"},
+  {c:"JED",n:"Jeddah",a:"King Abdulaziz Intl",r:"Timur Tengah"},
+  {c:"SYD",n:"Sydney",a:"Kingsford Smith Intl",r:"Australia"},
+  {c:"MEL",n:"Melbourne",a:"Melbourne Intl",r:"Australia"},
+  {c:"PER",n:"Perth",a:"Perth Intl",r:"Australia"},
+  {c:"AKL",n:"Auckland",a:"Auckland Intl",r:"Australia"},
+  {c:"BNE",n:"Brisbane",a:"Brisbane Intl",r:"Australia"},
+  {c:"LHR",n:"London",a:"Heathrow",r:"Eropa"},
+  {c:"CDG",n:"Paris",a:"Charles de Gaulle",r:"Eropa"},
+  {c:"AMS",n:"Amsterdam",a:"Schiphol",r:"Eropa"},
+  {c:"FRA",n:"Frankfurt",a:"Frankfurt Intl",r:"Eropa"},
+  {c:"FCO",n:"Roma",a:"Fiumicino Intl",r:"Eropa"},
+  {c:"MAD",n:"Madrid",a:"Adolfo Suarez-Barajas",r:"Eropa"},
+  {c:"LAX",n:"Los Angeles",a:"Los Angeles Intl",r:"Amerika"},
+  {c:"JFK",n:"New York",a:"John F. Kennedy Intl",r:"Amerika"},
+  {c:"SFO",n:"San Francisco",a:"SFO Intl",r:"Amerika"}
+];
+
+var AC={
+  A320:{name:"Airbus A320neo",rows:30,cols:["A","B","C","","D","E","F"]},
+  B737:{name:"Boeing 737 MAX 10",rows:32,cols:["A","B","C","","D","E","F"]},
+  A350:{name:"Airbus A350-1000",rows:42,cols:["A","B","C","","D","E","F","","G","H","J"]},
+  B777:{name:"Boeing 777-9",rows:46,cols:["A","B","C","","D","E","F","G","","H","J","K"]},
+  A380:{name:"Airbus A380-800",rows:55,cols:["A","B","C","","D","E","F","G","","H","J"]}
+};
+
+var CLASSES=[
+  {id:"ekonomi",label:"Ekonomi",emoji:"&#129585;",extra:0,color:"#3B6FBE",badge:"Paling Populer",perks:["Bagasi 20kg","Snack ringan","Kursi standar","Hiburan layar sentuh"]},
+  {id:"premium",label:"Premium Ekonomi",emoji:"&#11088;",extra:250000,color:"#6B48C8",badge:"Value Terbaik",perks:["Bagasi 30kg","Makanan gratis","Kursi lega","Wi-Fi gratis","Prioritas boarding"]},
+  {id:"bisnis",label:"Bisnis",emoji:"&#128188;",extra:700000,color:"#B8860B",badge:"Pilihan Eksekutif",perks:["Bagasi 40kg","Fine dining","Kursi full-flat","Lounge akses","Check-in prioritas","Minuman premium"]},
+  {id:"first",label:"First Class",emoji:"&#128081;",extra:1500000,color:"#9B2226",badge:"Ultimate Luxury",perks:["Bagasi unlimited","Chef private dining","Suite pribadi","Lounge premium","Penjemputan khusus","Champagne & spa"]}
+];
+
+var MEALS=[
+  {id:"none",label:"Tidak Pesan",emoji:"&#128683;",price:0,desc:"Saya membawa makanan sendiri"},
+  {id:"nasi",label:"Nasi Goreng Spesial",emoji:"&#127859;",price:75000,desc:"Nasi goreng kampung ayam & telur"},
+  {id:"pasta",label:"Pasta Carbonara",emoji:"&#127837;",price:95000,desc:"Pasta Italia saus krim & bacon"},
+  {id:"soto",label:"Soto Ayam Lamongan",emoji:"&#127858;",price:70000,desc:"Soto khas Jawa Timur"},
+  {id:"steak",label:"Beef Tenderloin",emoji:"&#129385;",price:145000,desc:"Steak premium kentang & salad"},
+  {id:"vegan",label:"Buddha Bowl Vegan",emoji:"&#129367;",price:85000,desc:"Quinoa, sayuran organik, hummus"}
+];
+
+var STEPLBLS=["Jadwal","Kelas","Makanan","Kursi","Bayar"];
+var PAGE_ORDER=["landing","login","book","class","meal","seats","payment","loading","success"];
+var S={from:CITIES[0],to:CITIES[1],date:"",pax:1,trip:"pp",flights:[],flight:null,cls:null,meals:[],seats:[],blocked:{},payDetail:"",total:0,currentUser:null,cityTarget:"from",sortKey:"price",acKey:null};
+var _meth=null,_bank=null,_ew=null;
+var curPage="landing";
+
+function fmtRp(n){return "Rp "+Number(n).toLocaleString("id-ID");}
+function fmtDur(m){return Math.floor(m/60)+"j "+(m%60)+"m";}
+function genCode(){return "WA-"+Math.random().toString(36).toUpperCase().slice(2,9);}
+function G(id){return document.getElementById(id);}
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function showPage(id){
+  var pages=["landing","login","book","class","meal","seats","payment","loading","success"];
+  pages.forEach(function(p){ var el=G("pg-"+p); if(el) el.style.display="none"; });
+  var el=G("pg-"+id);
+  if(el){ el.style.display="block"; }
+}
+
+function NAV(to){
+  if(to==="login" && S.currentUser){ NAV("book"); return; }
+  if(to===curPage) return;
+  var fromIdx=PAGE_ORDER.indexOf(curPage);
+  var toIdx=PAGE_ORDER.indexOf(to);
+  var forward=toIdx>fromIdx;
+  showPage(to);
+  var el=G("pg-"+to);
+  if(el){
+    el.classList.remove("anim-r","anim-l");
+    void el.offsetWidth;
+    el.classList.add(forward?"anim-r":"anim-l");
+  }
+  curPage=to;
+  window.scrollTo(0,0);
+  var nb=G("navbar");
+  if(to==="landing"){ nb.className="transp"; }
+  else { nb.className="solid"; }
+  var stepPages=["book","class","meal","seats","payment"];
+  var si=stepPages.indexOf(to);
+  var sb=G("stepbar");
+  if(si>=0){ sb.style.display="block"; buildSB(si+1); }
+  else { sb.style.display="none"; }
+  if(to==="class") buildClasses();
+  if(to==="meal") buildMeals();
+  if(to==="seats") buildSeats();
+  if(to==="payment") buildPayment();
+  if(to==="loading") startLoad();
+  if(to==="success") buildSuccess();
+}
+
+function requireLogin(){ if(S.currentUser) NAV("book"); else NAV("login"); }
+
+// INIT
+(function(){
+  var dep=new Date(); dep.setDate(dep.getDate()+3);
+  var ret=new Date(); ret.setDate(ret.getDate()+7);
+  G("dep-date").value=dep.toISOString().split("T")[0];
+  G("ret-date").value=ret.toISOString().split("T")[0];
+  try{
+    var saved=localStorage.getItem("wita_session");
+    if(saved){ S.currentUser=JSON.parse(saved); applyLoggedIn(S.currentUser); }
+  }catch(e){ localStorage.removeItem("wita_session"); }
+  G("navbar").className="transp";
+  window.addEventListener("scroll",function(){
+    if(curPage!=="landing") return;
+    var nb=G("navbar");
+    nb.className=window.scrollY>40?"solid":"transp";
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest(".profile-wrap")){ var pd=G("pdrop"); if(pd) pd.classList.remove("open"); }
+  });
+  // E-wallet buttons
+  document.querySelectorAll(".ewbtn").forEach(function(btn){
+    btn.addEventListener("click",function(){ pickEw(this.getAttribute("data-ew"),this); });
+  });
+  // Counter animation
+  document.querySelectorAll(".stnum").forEach(function(el){
+    var target=parseInt(el.getAttribute("data-target"),10);
+    var suf=el.getAttribute("data-suf")||"";
+    var cur=0; var step=Math.ceil(target/60);
+    var iv=setInterval(function(){
+      cur=Math.min(cur+step,target);
+      el.textContent=cur+suf;
+      if(cur>=target) clearInterval(iv);
+    },22);
+  });
+})();
+
+function getUsers(){ return JSON.parse(localStorage.getItem("wita_users")||"[]"); }
+function saveUsers(u){ localStorage.setItem("wita_users",JSON.stringify(u)); }
+
+function switchAuth(tab){
+  G("tab-login").classList.toggle("active",tab==="login");
+  G("tab-register").classList.toggle("active",tab==="register");
+  G("form-login").style.display=tab==="login"?"block":"none";
+  G("form-register").style.display=tab==="register"?"block":"none";
+  G("l-err").style.display="none"; G("r-err").style.display="none";
+}
+
+function doLogin(){
+  var user=G("l-user").value.trim(); var pass=G("l-pass").value;
+  if(!user||!pass){ showErr("l-err","Isi username dan password!"); return; }
+  var found=getUsers().find(function(u){ return u.username===user && u.password===pass; });
+  if(!found){ showErr("l-err","Username atau password salah!"); return; }
+  G("l-err").style.display="none";
+  loginOk(found,false);
+}
+
+function doRegister(){
+  var user=G("r-user").value.trim(); var email=G("r-email").value.trim(); var pass=G("r-pass").value;
+  if(!user||!email||!pass){ showErr("r-err","Semua kolom wajib diisi!"); return; }
+  if(pass.length<6){ showErr("r-err","Password minimal 6 karakter!"); return; }
+  var users=getUsers();
+  if(users.find(function(u){ return u.username===user; })){ showErr("r-err","Username sudah digunakan!"); return; }
+  var nu={username:user,email:email,password:pass,flights:0,spent:0};
+  users.push(nu); saveUsers(users);
+  loginOk(nu,true);
+}
+
+function showErr(id,msg){ var e=G(id); e.textContent=msg; e.style.display="block"; }
+
+function loginOk(user,isNew){
+  S.currentUser=user;
+  localStorage.setItem("wita_session",JSON.stringify(user));
+  applyLoggedIn(user);
+  ["l-user","l-pass","r-user","r-email","r-pass"].forEach(function(id){ var el=G(id); if(el) el.value=""; });
+  showToast(isNew ? "Akun berhasil dibuat! Selamat datang, "+user.username+"!" : "Selamat datang kembali, "+user.username+"!");
+  NAV("book");
+}
+
+function applyLoggedIn(user){
+  G("btn-masuk").style.display="none"; G("btn-daftar").style.display="none";
+  G("profile-wrap").style.display="flex";
+  G("pdav").textContent=user.username[0].toUpperCase();
+  G("pdnm").textContent=user.username; G("pdem").textContent=user.email;
+  G("pduname").textContent=user.username;
+  G("pdflights").textContent=user.flights||0;
+  G("pdspent").textContent=fmtRp(user.spent||0);
+}
+
+function doLogout(){
+  S.currentUser=null; localStorage.removeItem("wita_session");
+  G("btn-masuk").style.display="block"; G("btn-daftar").style.display="block";
+  G("profile-wrap").style.display="none"; G("pdrop").classList.remove("open");
+  showToast("Kamu telah keluar dari akun."); NAV("landing");
+}
+
+function togglePd(){ G("pdrop").classList.toggle("open"); }
+function toggleMob(){ G("mob-nav").classList.toggle("open"); }
+function closeMob(){ G("mob-nav").classList.remove("open"); }
+
+function buildSB(cur){
+  G("sbi").innerHTML=STEPLBLS.map(function(s,i){
+    var idx=i+1,done=idx<cur,active=idx===cur;
+    var dot='<div class="sdot '+(done?"done":active?"active":"")+'">'+( done?"&#10003;":idx)+'</div>';
+    var lbl='<span class="slbl '+(done?"done":active?"active":"")+'">'+s+'</span>';
+    var line=i<STEPLBLS.length-1?'<div class="sline '+(idx<cur?"done":"")+'"></div>':"";
+    return '<div style="display:flex;align-items:center">'+dot+lbl+"</div>"+line;
+  }).join("");
+}
+
+function openCityModal(target){
+  S.cityTarget=target;
+  G("cmttl").textContent=target==="from"?"Pilih Kota Asal":"Pilih Kota Tujuan";
+  G("cmq").value=""; G("city-overlay").classList.add("open");
+  renderCityList(CITIES);
+  setTimeout(function(){ G("cmq").focus(); },100);
+}
+function closeCityModal(){ G("city-overlay").classList.remove("open"); }
+function closeCityOverlay(e){ if(e.target===G("city-overlay")) closeCityModal(); }
+
+function filterCities(){
+  var q=G("cmq").value.toLowerCase();
+  renderCityList(q ? CITIES.filter(function(c){ return c.c.toLowerCase().indexOf(q)>=0||c.n.toLowerCase().indexOf(q)>=0||c.a.toLowerCase().indexOf(q)>=0; }) : CITIES);
+}
+
+function renderCityList(list){
+  var cur=S[S.cityTarget];
+  var regions={};
+  list.forEach(function(c){ if(!regions[c.r]) regions[c.r]=[]; regions[c.r].push(c); });
+  var html="";
+  Object.keys(regions).forEach(function(reg){
+    html+='<div class="cmreg">'+reg+'</div>';
+    regions[reg].forEach(function(c){
+      var sel=(cur&&cur.c===c.c)?" sel":"";
+      html+='<div class="cmcity'+sel+'" data-code="'+c.c+'">';
+      html+='<span class="cmcode">'+c.c+'</span>';
+      html+='<div><div class="cmname">'+c.n+'</div><div class="cmap">'+c.a+'</div></div></div>';
+    });
+  });
+  G("cmbody").innerHTML=html||'<div style="padding:24px;text-align:center;color:#94a3b8;font-size:13px">Kota tidak ditemukan</div>';
+  G("cmbody").querySelectorAll(".cmcity").forEach(function(el){
+    el.addEventListener("click",function(){ pickCity(this.getAttribute("data-code")); });
+  });
+}
+
+function pickCity(code){
+  var city=CITIES.find(function(c){ return c.c===code; });
+  if(!city) return;
+  S[S.cityTarget]=city;
+  G(S.cityTarget+"-code").textContent=city.c;
+  G(S.cityTarget+"-sub").textContent=city.n+" · "+city.a;
+  closeCityModal();
+}
+
+function swapCities(){
+  var tmp=S.from; S.from=S.to; S.to=tmp;
+  G("from-code").textContent=S.from.c; G("from-sub").textContent=S.from.n+" · "+S.from.a;
+  G("to-code").textContent=S.to.c; G("to-sub").textContent=S.to.n+" · "+S.to.a;
+}
+
+function setTrip(v,btn){
+  S.trip=v;
+  document.querySelectorAll(".ttab").forEach(function(b){ b.classList.remove("active"); });
+  btn.classList.add("active");
+  var rw=G("ret-wrap");
+  rw.style.opacity=v==="ow"?"0.4":"1"; rw.style.pointerEvents=v==="ow"?"none":"auto";
+}
+
+function chgPax(d){ S.pax=Math.max(1,Math.min(9,S.pax+d)); G("pax-num").textContent=S.pax; }
+
+function genFlights(from,to){
+  var longD=["LHR","CDG","AMS","FRA","FCO","MAD","SYD","MEL","PER","AKL","BNE","LAX","JFK","SFO","DXB","AUH","DOH","RUH","JED"];
+  var medD=["HKG","PEK","PVG","ICN","NRT","KIX","TPE","BKK","SIN","KUL","MNL","HAN","SGN","DEL","BOM","CMB","DAC","KTM","CTU","FUK","PUS","GZH","HKT"];
+  var isLong=longD.indexOf(from.c)>=0||longD.indexOf(to.c)>=0;
+  var isMed=!isLong&&(medD.indexOf(from.c)>=0||medD.indexOf(to.c)>=0);
+  var acPool=isLong?["A350","B777","A380","B777","A380","A350"]:isMed?["A350","B777","A320","B737","A350","B777"]:["A320","B737","A320","B737","A320","B737"];
+  var baseDur=isLong?rnd(480,900):isMed?rnd(180,380):rnd(45,150);
+  var basePrice=isLong?rnd(3200000,8500000):isMed?rnd(900000,2800000):rnd(350000,850000);
+  var count=rnd(4,8); var used={}; var flights=[];
+  for(var i=0;i<count;i++){
+    var num; do{ num=rnd(100,999); }while(used[num]); used[num]=true;
+    var id="WA-"+num;
+    var dH=rnd(0,22); var dM=pick([0,5,10,15,20,25,30,35,40,45,50,55]);
+    var dur=baseDur+rnd(-20,20); var aMin=dH*60+dM+dur;
+    var aH=Math.floor(aMin/60)%24; var aM=aMin%60;
+    var z=function(n){ return n<10?"0"+n:String(n); };
+    flights.push({id:id,dep:z(dH)+":"+z(dM),arr:z(aH)+":"+z(aM),depMin:dH*60+dM,dur:dur,
+      direct:isLong?rnd(0,3)>2:rnd(0,4)>1,price:basePrice+rnd(-80000,280000),
+      seats:rnd(3,88),acKey:acPool[i%acPool.length]});
+  }
+  return flights;
+}
+
+function doSearch(){
+  S.date=G("dep-date").value;
+  if(S.from.c===S.to.c){ showToast("Kota asal dan tujuan tidak boleh sama!"); return; }
+  if(!S.date){ showToast("Pilih tanggal keberangkatan!"); return; }
+  S.flights=genFlights(S.from,S.to); S.flight=null; S.sortKey="price";
+  document.querySelectorAll(".spill").forEach(function(p,i){ p.classList.toggle("active",i===0); });
+  G("p2-bar").style.display="none"; G("results-wrap").style.display="block";
+  renderFlights();
+  setTimeout(function(){ G("results-wrap").scrollIntoView({behavior:"smooth",block:"start"}); },120);
+}
+
+function setSortKey(key,btn){
+  S.sortKey=key;
+  document.querySelectorAll(".spill").forEach(function(p){ p.classList.remove("active"); });
+  if(btn) btn.classList.add("active");
+  renderFlights();
+}
+
+function renderFlights(){
+  var list=S.flights.slice();
+  if(S.sortKey==="price") list.sort(function(a,b){ return a.price-b.price; });
+  else if(S.sortKey==="dep") list.sort(function(a,b){ return a.depMin-b.depMin; });
+  else list.sort(function(a,b){ return a.dur-b.dur; });
+  G("res-sum").innerHTML="<strong>"+list.length+"</strong> penerbangan &mdash; "+S.from.c+" &rarr; "+S.to.c;
+  var html="";
+  list.forEach(function(f){
+    var ac=AC[f.acKey]; var sel=S.flight&&S.flight.id===f.id;
+    html+='<div class="fc'+(sel?" sel":"")+'" data-fid="'+f.id+'">';
+    html+='<div class="fcal"><div class="fclogo"><svg width="22" height="22" viewBox="0 0 80 80" fill="none"><polygon points="10,60 28,20 38,45 28,45" fill="white" opacity="0.9"/><polygon points="28,20 46,60 38,45 28,45" fill="white" opacity="0.9"/><path d="M38,30 Q60,10 72,22 Q55,28 38,45 Z" fill="#C9A227"/></svg></div>';
+    html+='<div class="fcan">WITA</div><div class="fcfid">'+f.id+'</div><div class="fcac">'+f.acKey+'</div></div>';
+    html+='<div><div class="fctimes">';
+    html+='<div class="fctb"><div class="fct">'+f.dep+'</div><div class="fcc">'+S.from.c+'</div></div>';
+    html+='<div class="fcmid"><div class="fcdur">'+fmtDur(f.dur)+'</div><div class="fcline"><span>&#9992;</span></div>';
+    html+='<div class="fcstp '+(f.direct?"direct":"transit")+'">'+(f.direct?"&#10003; Langsung":"1 Transit")+'</div></div>';
+    html+='<div class="fctb"><div class="fct">'+f.arr+'</div><div class="fcc">'+S.to.c+'</div></div></div>';
+    html+='<div class="fcaci">&#9992; '+ac.name+'</div>';
+    if(f.seats<12) html+='<div class="fcwarn">&#9888; Sisa '+f.seats+' kursi!</div>';
+    html+='</div>';
+    html+='<div class="fcpc"><div class="fcfrom">mulai dari</div><div class="fcprice">'+fmtRp(f.price)+'</div>';
+    html+='<div class="fcper">/ orang</div>';
+    html+='<button class="fcpbtn'+(sel?" picked":"")+'">'+( sel?"&#10003; Dipilih":"Pilih")+'</button></div></div>';
+  });
+  G("flight-list").innerHTML=html;
+  G("flight-list").querySelectorAll(".fc").forEach(function(el){
+    el.addEventListener("click",function(){ selFlight(this.getAttribute("data-fid")); });
+  });
+}
+
+function selFlight(id){
+  S.flight=S.flights.find(function(f){ return f.id===id; });
+  S.acKey=S.flight.acKey;
+  renderFlights();
+  G("p2-bar").style.display="flex";
+  G("p2-ttl").textContent=S.flight.id+" · "+S.flight.dep+" → "+S.flight.arr+"  ("+AC[S.acKey].name+")";
+  G("p2-price").textContent=fmtRp(S.flight.price)+" / orang";
+  G("p2-bar").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function buildClasses(){
+  var f=S.flight;
+  G("p3-banner").innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">'
+    +'<div><div class="pgbsub">'+f.id+' · '+AC[S.acKey].name+'</div>'
+    +'<div class="pgbtitle">'+S.from.c+' → '+S.to.c+' · '+f.dep+' – '+f.arr+'</div></div>'
+    +'<div style="color:#E8C94A;font-size:18px;font-weight:900">'+fmtRp(f.price)
+    +'<span style="font-size:10px;color:rgba(255,255,255,.5);font-weight:400"> /org</span></div></div>';
+  G("p3-base").textContent=fmtRp(f.price);
+  var html="";
+  CLASSES.forEach(function(c){
+    html+='<div class="clscrd" data-clsid="'+c.id+'">';
+    html+='<div class="clsband" style="background:linear-gradient(135deg,'+c.color+','+c.color+'cc)">';
+    html+='<div class="clsemoji">'+c.emoji+'</div><div class="clsnm">'+c.label+'</div>';
+    html+='<div class="clsbadge">'+c.badge+'</div></div><div class="clsbody">';
+    html+='<ul class="clsperks">';
+    c.perks.forEach(function(p){ html+='<li>'+p+'</li>'; });
+    html+='</ul>';
+    if(c.extra>0) html+='<div class="clsextra">+<span style="color:'+c.color+';font-weight:800">'+fmtRp(c.extra)+'</span></div>';
+    else html+='<div class="clsfree">Sudah termasuk</div>';
+    html+='<div class="clsprice">'+fmtRp(f.price+c.extra)+'</div><div class="clsper">per orang</div>';
+    html+='<div class="clssel" id="csb-'+c.id+'" style="background:'+c.color+'">&#10003; Terpilih</div>';
+    html+='</div></div>';
+  });
+  G("cls-grid").innerHTML=html;
+  G("cls-grid").querySelectorAll(".clscrd").forEach(function(el){
+    el.addEventListener("click",function(){ selClass(this.getAttribute("data-clsid")); });
+  });
+}
+
+function selClass(id){
+  S.cls=CLASSES.find(function(c){ return c.id===id; });
+  document.querySelectorAll(".clscrd").forEach(function(c){
+    c.classList.remove("selected"); c.style.border="2.5px solid #e8edf5"; c.style.boxShadow="none"; c.style.transform="none";
+  });
+  document.querySelectorAll("[id^='csb-']").forEach(function(b){ b.style.display="none"; });
+  var card=G("cc-"+id);
+  if(!card){
+    var cards=document.querySelectorAll(".clscrd");
+    cards.forEach(function(el){ if(el.getAttribute("data-clsid")===id) card=el; });
+  }
+  if(card){
+    card.classList.add("selected"); card.style.border="2.5px solid "+S.cls.color;
+    card.style.boxShadow="0 12px 36px "+S.cls.color+"40";
+  }
+  var csb=G("csb-"+id); if(csb) csb.style.display="block";
+  G("p3-bar").style.display="flex";
+  G("p3-cls-nm").textContent=S.cls.label;
+  G("p3-total").textContent=fmtRp((S.flight.price+S.cls.extra)*S.pax);
+  G("p3-btn").textContent=S.cls.id==="ekonomi"?"Lanjut Pilih Kursi →":"Lanjut Pesan Makanan →";
+}
+function classNext(){ if(S.cls) NAV(S.cls.id==="ekonomi"?"seats":"meal"); }
+
+function buildMeals(){
+  G("p4-cls").textContent=S.cls.label;
+  S.meals=[]; for(var i=0;i<S.pax;i++) S.meals.push(MEALS[0]);
+  var html="";
+  for(var pi=0;pi<S.pax;pi++){
+    html+='<div class="mealpax"><div class="mealpaxtl">&#128100; Penumpang '+(pi+1)+'</div><div class="mealgrid">';
+    MEALS.forEach(function(m){
+      html+='<div class="mealcrd'+(m.id==="none"?" selected":"")+'" data-pi="'+pi+'" data-mid="'+m.id+'">';
+      html+='<div class="me">'+m.emoji+'</div><div class="mn">'+m.label+'</div><div class="md">'+m.desc+'</div>';
+      html+='<div class="mp '+(m.price>0?"paid":"free")+'">'+(m.price>0?"+"+fmtRp(m.price):"Gratis")+'</div></div>';
+    });
+    html+='</div></div>';
+  }
+  G("meal-secs").innerHTML=html;
+  G("meal-secs").querySelectorAll(".mealcrd").forEach(function(el){
+    el.addEventListener("click",function(){
+      selMeal(parseInt(this.getAttribute("data-pi"),10),this.getAttribute("data-mid"));
+    });
+  });
+  updMealTotal();
+}
+
+function selMeal(pi,id){
+  S.meals[pi]=MEALS.find(function(m){ return m.id===id; });
+  G("meal-secs").querySelectorAll("[data-pi='"+pi+"']").forEach(function(el){
+    el.classList.toggle("selected",el.getAttribute("data-mid")===id);
+  });
+  updMealTotal();
+}
+function updMealTotal(){ G("meal-disp").textContent=fmtRp(S.meals.reduce(function(a,m){ return a+(m?m.price:0); },0)); }
+
+function buildSeats(){
+  var ac=AC[S.acKey];
+  G("p5-sub").textContent="Pilih "+S.pax+" kursi";
+  G("p5-plane").textContent="&#9992; "+ac.name;
+  G("seat-ac-lbl").textContent=ac.name;
+  G("seat-max").textContent=S.pax;
+  S.seats=[]; S.blocked={};
+  var valCols=ac.cols.filter(function(c){ return c!==""; });
+  var blockCount=Math.floor(ac.rows*valCols.length*0.35);
+  var att=0;
+  while(Object.keys(S.blocked).length<blockCount&&att<blockCount*5){
+    S.blocked[rnd(1,ac.rows)+pick(valCols)]=true; att++;
+  }
+  var cc=ac.cols.length;
+  var html='<div class="srow" style="grid-template-columns:22px repeat('+cc+',1fr) 22px"><div></div>';
+  ac.cols.forEach(function(c){ html+='<div class="scolhdr">'+c+'</div>'; });
+  html+='<div></div></div>';
+  for(var r=1;r<=ac.rows;r++){
+    html+='<div class="srow" style="grid-template-columns:22px repeat('+cc+',1fr) 22px"><div class="srownum">'+r+'</div>';
+    ac.cols.forEach(function(c){
+      if(c===""){ html+="<div></div>"; return; }
+      var code=r+c;
+      var cls="seat "+(S.blocked[code]?"bl":r<=3?"ex":"av");
+      html+='<div class="'+cls+'" data-sc="'+code+'">'+c+'</div>';
+    });
+    html+='<div class="srownum">'+r+'</div></div>';
+  }
+  G("seat-map").innerHTML=html;
+  G("seat-map").querySelectorAll(".seat").forEach(function(el){
+    el.addEventListener("click",function(){ togSeat(this.getAttribute("data-sc")); });
+  });
+  updSeatInfo();
+}
+
+function togSeat(code){
+  if(S.blocked[code]) return;
+  var el=G("seat-map").querySelector('[data-sc="'+code+'"]');
+  if(!el) return;
+  var idx=S.seats.indexOf(code);
+  if(idx>=0){ S.seats.splice(idx,1); el.className="seat "+(parseInt(code)<=3?"ex":"av"); }
+  else if(S.seats.length<S.pax){ S.seats.push(code); el.className="seat ch"; }
+  updSeatInfo();
+}
+
+function updSeatInfo(){
+  G("seat-cnt").textContent=S.seats.length;
+  G("seat-chosen").textContent=S.seats.length>0?S.seats.join(", "):"Belum ada kursi";
+  var btn=G("seat-next-btn"),ready=S.seats.length===S.pax;
+  btn.classList.toggle("ready",ready); btn.disabled=!ready;
+}
+function seatNext(){ if(S.seats.length===S.pax) NAV("payment"); }
+
+function buildPayment(){
+  var mealT=S.meals.reduce(function(a,m){ return a+(m?m.price:0); },0);
+  var base=(S.flight.price+S.cls.extra)*S.pax;
+  var sub=base+mealT; var tax=Math.round(sub*0.11); S.total=sub+tax;
+  _meth=null; _bank=null; _ew=null;
+  var banks=[["BCA","Virtual Account"],["BNI","Virtual Account"],["Mandiri","Bill Payment"],["BRI","Virtual Account"]];
+  var bh="";
+  banks.forEach(function(x){
+    bh+='<div class="bankopt" data-bank="'+x[0]+'"><div class="bankico">&#127970;</div>';
+    bh+='<div><div class="banknm">Bank '+x[0]+'</div><div class="banktp">'+x[1]+'</div></div>';
+    bh+='<div class="bankfree">Gratis</div></div>';
+  });
+  G("bank-list").innerHTML=bh;
+  G("bank-list").querySelectorAll(".bankopt").forEach(function(el){
+    el.addEventListener("click",function(){ pickBank(this.getAttribute("data-bank"),this); });
+  });
+  var rows=[["Rute",S.from.c+" → "+S.to.c],["Penerbangan",S.flight.id],["Armada",AC[S.acKey].name],
+    ["Jadwal",S.flight.dep+" – "+S.flight.arr],["Kelas",S.cls.label],["Penumpang",S.pax+" orang"],
+    ["Kursi",S.seats.join(", ")],["Tiket",fmtRp(S.flight.price*S.pax)]];
+  if(S.cls.extra>0) rows.push(["Upgrade","+"+fmtRp(S.cls.extra*S.pax)]);
+  if(mealT>0) rows.push(["Makanan","+"+fmtRp(mealT)]);
+  rows.push(["Pajak 11%",fmtRp(tax)]);
+  G("sum-rows").innerHTML=rows.map(function(r){ return '<div class="sumrow"><span class="sl">'+r[0]+'</span><span class="sv">'+r[1]+'</span></div>'; }).join("");
+  G("sum-grand").textContent=fmtRp(S.total);
+  ["visa","qris","ewallet","transfer"].forEach(function(x){ G(x+"-form").style.display="none"; });
+  document.querySelectorAll(".mcard").forEach(function(c){ c.classList.remove("selected"); });
+  updatePayBtn();
+}
+
+function selMethod(type,el){
+  _meth=type; _bank=null; _ew=null;
+  document.querySelectorAll(".mcard").forEach(function(c){ c.classList.remove("selected"); });
+  el.classList.add("selected");
+  ["visa","qris","ewallet","transfer"].forEach(function(x){ G(x+"-form").style.display="none"; });
+  G(type+"-form").style.display="block";
+  updatePayBtn();
+}
+function pickBank(n,el){ _bank=n; document.querySelectorAll(".bankopt").forEach(function(b){ b.classList.remove("picked"); }); el.classList.add("picked"); updatePayBtn(); }
+function pickEw(n,el){ _ew=n; document.querySelectorAll(".ewbtn").forEach(function(b){ b.classList.remove("picked"); }); el.classList.add("picked"); updatePayBtn(); }
+function canPay(){
+  if(!_meth) return false;
+  if(_meth==="visa"){ var num=G("inp-cnum").value.replace(/\s/g,""); return num.length===16&&G("inp-cname").value.trim()&&G("inp-cexp").value&&G("inp-ccvv").value; }
+  if(_meth==="transfer") return !!_bank;
+  if(_meth==="ewallet") return !!_ew;
+  return true;
+}
+function updatePayBtn(){ var btn=G("pay-btn"),ok=canPay(); btn.classList.toggle("ready",ok); btn.disabled=!ok; }
+function fmtCard(el){ el.value=el.value.replace(/\D/g,"").slice(0,16).replace(/(.{4})/g,"$1 ").trim(); updateCV(); updatePayBtn(); }
+function fmtExp(el){ var v=el.value.replace(/\D/g,""); if(v.length>2) v=v.slice(0,2)+"/"+v.slice(2,4); el.value=v; updateCV(); updatePayBtn(); }
+function updateCV(){ G("cv-num").textContent=G("inp-cnum").value||".... .... .... ...."; G("cv-holder").textContent=(G("inp-cname").value||"NAMA PEMEGANG").toUpperCase(); G("cv-exp").textContent=G("inp-cexp").value||"MM/YY"; updatePayBtn(); }
+
+function doPay(){
+  if(!canPay()) return;
+  var lbl={visa:"VISA/Mastercard",qris:"QRIS",ewallet:_ew||"E-Wallet",transfer:"Bank "+(_bank||"")};
+  S.payDetail=lbl[_meth]||_meth;
+  if(S.currentUser){
+    var users=getUsers();
+    var idx=users.findIndex(function(u){ return u.username===S.currentUser.username; });
+    if(idx>=0){ users[idx].flights=(users[idx].flights||0)+1; users[idx].spent=(users[idx].spent||0)+S.total; saveUsers(users); S.currentUser=users[idx]; localStorage.setItem("wita_session",JSON.stringify(users[idx])); applyLoggedIn(users[idx]); }
+  }
+  NAV("loading");
+}
+
+function startLoad(){
+  var phases=["Menghubungi bank...","Memverifikasi pembayaran...","Menerbitkan tiket...","Selesai! &#10003;"];
+  var prog=0; var bar=G("prog-bar"),pct=G("prog-pct"),ph=G("ld-phase");
+  bar.style.width="0%"; pct.textContent="0%";
+  var iv=setInterval(function(){
+    prog+=2; if(prog>100){ prog=100; clearInterval(iv); setTimeout(function(){ NAV("success"); },500); }
+    bar.style.width=prog+"%"; pct.textContent=prog+"%"; ph.innerHTML=phases[Math.min(3,Math.floor(prog/25))];
+  },100);
+}
+
+function buildSuccess(){
+  var code=genCode();
+  setTimeout(function(){
+    G("check-ring").classList.add("show"); G("suc-title").classList.add("show");
+    G("suc-sub").classList.add("show"); G("bc-box").classList.add("show");
+  },80);
+  G("bc-code").textContent=code;
+  G("s-total").textContent=fmtRp(S.total); G("s-method").textContent=S.payDetail;
+  G("s-time").textContent=new Date().toLocaleTimeString("id-ID");
+  G("ns-hotel").textContent="Diskon hotel di "+S.to.n;
+  G("t-cls-badge").textContent=S.cls.label.toUpperCase();
+  G("t-fid").textContent=S.flight.id; G("t-actype").textContent=AC[S.acKey].name;
+  G("t-date").textContent=new Date(S.date).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  G("t-from").textContent=S.from.c; G("t-from-city").textContent=S.from.n; G("t-dep").textContent=S.flight.dep;
+  G("t-to").textContent=S.to.c; G("t-to-city").textContent=S.to.n; G("t-arr").textContent=S.flight.arr;
+  G("t-dur").textContent=fmtDur(S.flight.dur); G("t-stop").textContent=S.flight.direct?"✓ Langsung":"1 Transit";
+  var bags={ekonomi:"20kg",premium:"30kg",bisnis:"40kg",first:"Unlimited"}[S.cls.id]||"20kg";
+  G("tkt-igrid").innerHTML=[["Armada",AC[S.acKey].name],["Penumpang",S.pax+" Orang"],["Kursi",S.seats.join(", ")],
+    ["Bagasi",bags],["Terminal","Terminal 3"],["Gate","C"+rnd(1,30)],["Check-In","2j sebelum"],["Status","✓ Terkonfirmasi"]]
+    .map(function(x){ return '<div><div class="tiglbl">'+x[0]+'</div><div class="tigval'+(x[1].indexOf("✓")>=0?" green":"")+'">'+x[1]+'</div></div>'; }).join("");
+  var bars=[3,2,5,1,4,2,3,4,1,3,5,2,4,1,3,2,4,5,1,3];
+  G("bc-wrap").innerHTML=bars.map(function(h){ return '<div style="width:2.5px;height:'+(h*5)+'px;background:#0B1F4B;border-radius:1px;display:inline-block;"></div>'; }).join("")+'<span class="bcnum">'+code.replace("WA-","")+rnd(1000,9999)+'</span>';
+}
+
+function showToast(msg){ var t=G("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); },3200); }
+</script>
+</body>
+</html>
